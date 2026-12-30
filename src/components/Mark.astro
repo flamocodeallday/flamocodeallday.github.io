@@ -1,0 +1,7 @@
+---
+// The logo is one file: src/logo.svg. Replace it to change the mark on every page.
+// Draw it with currentColor so that it follows light and dark. The tab icon is public/favicon.svg.
+import logo from '../logo.svg?raw';
+import { SITE } from '../site';
+---
+<span class="mark" role="img" aria-label={SITE.name} set:html={logo} />

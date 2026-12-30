@@ -1,0 +1,39 @@
+---
+// A post page, shared by Blog and Music. The slot "after" holds related posts.
+import 'katex/dist/katex.min.css';
+import { render } from 'astro:content';
+import Base from './Base.astro';
+import Plate from '../components/Plate.astro';
+import { LOCALE, fill, fmtDate, ui } from '../i18n';
+import type { BlogPost, Entry, MusicPost } from '../lib/entries';
+interface Props { post: BlogPost | MusicPost; entry: Entry; up: string; topic?: string }
+const { post, entry: e, up, topic } = Astro.props;
+const { Content, headings } = await render(post);
+const { updated, lang, description } = post.data;
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
+---
+<Base title={e.title} {description} {lang} {topic} type="article">
+  <article>
+    <header class="post-head">
+      <p class="where" lang={LOCALE}><a href={up}><strong>{e.main}</strong></a>{e.subs.map((s) => <span>{s}</span>)}</p>
+      <h1>{e.title}</h1>
+      {description && <p class="desc">{description}</p>}
+      <p class="meta" lang={LOCALE}>
+        {e.draft && <span class="draft">{ui.draft}</span>}
+        <time datetime={e.date.toISOString()}>{fmtDate(e.date)}</time>
+        <span>{fill(ui.readTime, { n: e.mins! })}</span>
+        {updated && <span>{fill(ui.updated, { date: fmtDate(updated) })}</span>}
+      </p>
+    </header>
+    <Plate motif={e.motif} seed={e.seed} w={1200} h={480} class="cover" />
+    <div class="body">
+      {toc.length > 2 && (
+        <nav class="toc" aria-label={ui.contents} lang={LOCALE}>
+          <ol lang={lang}>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+  <slot name="after" />
+</Base>

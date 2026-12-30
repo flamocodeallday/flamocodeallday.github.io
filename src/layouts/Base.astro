@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/source-serif-4/index.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import '../styles/global.css';
+import '../styles/colours.css';
+import Mark from '../components/Mark.astro';
+import { MENU, SITE } from '../site';
+import { LOCALE, ui } from '../i18n';
+import { href } from '../lib/href';
+interface Props { title?: string; description?: string; topic?: string; lang?: string; type?: string }
+const { title, description = SITE.description, topic, lang = LOCALE, type = 'website' } = Astro.props;
+const full = title ? `${title} · ${SITE.name}` : SITE.name;
+const here = Astro.url.pathname;
+const isHere = (path: string) => (path === '/' ? here === href('/') : here.startsWith(href(path)));
+---
+<!doctype html>
+<html lang={lang} data-topic={topic}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <link rel="canonical" href={new URL(here, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={href('/rss.xml')} />
+    <script is:inline>
+      try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip}</a>
+    <header class="site" lang={LOCALE}>
+      <a class="brand" href={href('/')}>{SITE.name}</a>
+      <nav aria-label={ui.menuLabel}>
+        {MENU.map((m) => (
+          <a href={href(m.path)} aria-current={here === href(m.path) ? 'page' : isHere(m.path) ? 'true' : undefined}>{m.name}</a>
+        ))}
+      </nav>
+      <button id="theme" type="button" aria-label={ui.theme}>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" /></svg>
+      </button>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site" lang={LOCALE}>
+      <Mark />
+      <span>© {SITE.year} {SITE.name}</span>
+      {Object.entries(SITE.links).filter(([, u]) => u).map(([k, u]) => <a href={u} rel="me">{k}</a>)}
+      <a href={href('/rss.xml')}>RSS</a>
+    </footer>
+    <script is:inline>
+      document.getElementById('theme').addEventListener('click', () => {
+        const el = document.documentElement;
+        const dark = (el.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+        el.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('theme', el.dataset.theme); } catch {}
+      });
+    </script>
+  </body>
+</html>

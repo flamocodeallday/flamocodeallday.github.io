@@ -1,0 +1,26 @@
+---
+import Plate from './Plate.astro';
+import type { Entry } from '../lib/entries';
+import { LOCALE, fill, fmtDate, ui } from '../i18n';
+interface Props { entries: Entry[]; heading?: 'h2' | 'h3' }
+const { entries, heading: H = 'h2' } = Astro.props;
+---
+<ul class="entries">
+  {entries.map((e) => (
+    <li data-keys={JSON.stringify(e.keys)}>
+      <a href={e.href}>
+        <div>
+          <p class="where"><strong>{e.main}</strong>{e.subs.map((s) => <span>{s}</span>)}</p>
+          <H lang={e.lang}>{e.title}</H>
+          {e.description && <p class="desc" lang={e.lang}>{e.description}</p>}
+          <p class="meta" lang={LOCALE}>
+            {e.draft && <span class="draft">{ui.draft}</span>}
+            <time datetime={e.date.toISOString()}>{fmtDate(e.date)}</time>
+            {e.mins && <span>{fill(ui.readTime, { n: e.mins })}</span>}
+          </p>
+        </div>
+        <Plate motif={e.motif} seed={e.seed} />
+      </a>
+    </li>
+  ))}
+</ul>

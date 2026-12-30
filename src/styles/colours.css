@@ -1,0 +1,12 @@
+/* --plate/--mark/--mark2: colours of one drawing. */
+[data-plate='grid'] { --plate: #f08a3c; --mark: #17181c; --mark2: #ffe3c7; }
+[data-plate='attention'] { --plate: #cfe3d8; --mark: #12382c; --mark2: #0d8f61; }
+[data-plate='kanizsa'] { --plate: #f4c62f; --mark: #17181c; --mark2: #17181c; }
+[data-plate='orientation'] { --plate: #2346c7; --mark: #dfe6ff; --mark2: #ff8f6b; }
+[data-plate='harmonics'] { --plate: #74182b; --mark: #f0dcc0; --mark2: #f2b441; }
+[data-plate='spines'] { --plate: #f4cbd3; --mark: #7c1f4c; --mark2: #2f6b4f; }
+
+/* --accent: links and the current menu item, per blog topic. */
+[data-topic='math'] { --accent: light-dark(#9a4708, #f5a566); }
+[data-topic='ai-ml'] { --accent: light-dark(#0b6b49, #7fd6b1); }
+[data-topic='science'] { --accent: light-dark(#2346c7, #9db2ff); }

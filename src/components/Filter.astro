@@ -1,0 +1,46 @@
+---
+// A row of filter buttons. Put it inside an element with data-filterable, together with
+// EntryList and one <div data-none hidden>. `name` is the key in Entry.keys and in the address.
+import { ui } from '../i18n';
+interface Props { name: string; label: string; options: { id: string; name: string }[] }
+const { name, label, options } = Astro.props;
+---
+<div class="filter" role="group" aria-label={label} data-filter={name}>
+  {[{ id: '', name: ui.all }, ...options].map((o) => (
+    <button type="button" data-value={o.id} aria-pressed={o.id === '' ? 'true' : 'false'}>{o.name}</button>
+  ))}
+</div>
+<noscript><style is:inline>.filter { display: none; }</style></noscript>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-filterable]')) {
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-filter]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-keys]')];
+    const none = root.querySelector<HTMLElement>('[data-none]');
+    const buttons = (g: HTMLElement) => [...g.querySelectorAll<HTMLButtonElement>('button')];
+
+    const apply = () => {
+      const url = new URL(location.href);
+      const wanted: Record<string, string> = {};
+      for (const g of groups) {
+        const name = g.dataset.filter!, asked = url.searchParams.get(name) ?? '';
+        const value = buttons(g).some((b) => b.dataset.value === asked) ? asked : '';
+        if (value) wanted[name] = value;
+        for (const b of buttons(g)) b.setAttribute('aria-pressed', String(b.dataset.value === value));
+      }
+      for (const li of items) {
+        const keys = JSON.parse(li.dataset.keys!);
+        li.hidden = Object.entries(wanted).some(([k, v]) => !keys[k]?.includes(v));
+      }
+      for (const s of root.querySelectorAll<HTMLElement>('[data-group]')) s.hidden = !s.querySelector('[data-keys]:not([hidden])');
+      if (none) none.hidden = items.some((li) => !li.hidden);
+    };
+
+    for (const g of groups) for (const b of buttons(g)) b.addEventListener('click', () => {
+      const url = new URL(location.href);
+      b.dataset.value ? url.searchParams.set(g.dataset.filter!, b.dataset.value) : url.searchParams.delete(g.dataset.filter!);
+      history.replaceState(history.state, '', url);
+      apply();
+    });
+    apply();
+  }
+</script>

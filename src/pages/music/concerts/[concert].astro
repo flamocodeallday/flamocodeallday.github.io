@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Empty from '../../../components/Empty.astro';
+import { fill, fmtDate, ui } from '../../../i18n';
+import { getConcerts } from '../../../lib/entries';
+import { href } from '../../../lib/href';
+export const getStaticPaths = async () => (await getConcerts()).map((c) => ({ params: { concert: c.id }, props: { c } }));
+const { title, date, group, venue, orchestra, conductor, soloists, works, draft } = Astro.props.c.data;
+const m = ui.music;
+const facts = [[m.facts.date, fmtDate(date)], [m.facts.venue, venue], [m.facts.orchestra, orchestra], [m.facts.conductor, conductor], [m.facts.soloists, soloists.join(', ')]];
+// SSO pages record the programme only, so they have no place for texts or a poster.
+const full = group !== 'sso';
+---
+<Base {title} description={`${title}, ${orchestra}, ${fmtDate(date)}`}>
+  <article class="column">
+    <header class="topic-head">
+      <p class="where"><a href={href('/music/')}><strong>{ui.menu.music}</strong></a><a href={href(`/music/?show=${group}`)}>{m.kinds[group]}</a></p>
+      <h1>{title}</h1>
+      {draft && <p class="meta"><span class="draft">{ui.draft}</span></p>}
+    </header>
+    {full && <section class="section"><h2>{m.poster}</h2><Empty /></section>}
+    <dl class="facts section">{facts.filter(([, v]) => v).map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+    {full && <section class="section"><h2>{m.introduction}</h2><Empty /></section>}
+    <section class="section">
+      <h2>{m.programme}</h2>
+      {works.length ? (
+        <ul class="works">
+          {works.map((w) => w === 'interval' ? <li class="interval">{m.interval}</li> : (
+            <li>
+              <h3>{w.title}</h3>
+              {w.soloist && <p>{fill(m.soloist, { name: w.soloist })}</p>}
+              {w.movements.length > 0 && <ol>{w.movements.map((x) => <li>{x}</li>)}</ol>}
+            </li>
+          ))}
+        </ul>
+      ) : <Empty />}
+    </section>
+    {full && [m.performers, m.orchestra, m.credits].map((h) => <section class="section"><h2>{h}</h2><Empty /></section>)}
+  </article>
+</Base>

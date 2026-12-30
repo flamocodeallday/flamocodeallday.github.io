@@ -1,0 +1,141 @@
+// Every piece of interface text lives here, in English and Vietnamese.
+// The site is built in LOCALE. The Vietnamese copy is ready for a future EN/VI switch.
+export type Lang = 'en' | 'vi';
+export const LOCALE = 'en' as Lang;
+
+export interface Topic { name: string; subtopics: Record<string, string> }
+
+const en = {
+  description: 'Notes on minds, machines, music and literature.',
+  // The four menu items. Rename "Blog" here and it changes everywhere.
+  menuLabel: 'Main menu',
+  menu: { about: 'About', blog: 'Blog', music: 'Music', library: 'Library' },
+
+  notAvailable: 'Not available yet',
+  contents: 'Contents',
+  draft: 'Draft',
+  updated: 'Updated {date}',
+  readTime: '{n} min read',
+  skip: 'Skip to main content',
+  theme: 'Switch between light and dark',
+  notFound: 'Page not found',
+  notFoundBody: 'The address may have changed.',
+  home: 'Go to the front page',
+  all: 'All',
+
+  about: {
+    intro: 'I’m {name}, an AI student at the University of Engineering and Technology, Vietnam National University, Hanoi.',
+    partsLabel: 'Parts of this site',
+    blog: 'My posts on Math, AI & ML and Science.',
+    music: 'Concerts I have attended, and my posts about music.',
+    library: 'The novels I have read, presented by Zeph.',
+    sections: { values: 'Values', hopes: 'Hopes', experience: 'Experience', contact: 'Contact' },
+  },
+
+  blog: {
+    description: 'Posts on Math, AI & ML and Science.',
+    topicsLabel: 'Topics',
+    subtopicsLabel: 'Subtopics',
+    moreIn: 'More on this topic',
+  },
+  // Blog topics and subtopics, in the order shown. The key is the address and the folder name.
+  // A new topic also needs a drawing in lib/motifs.ts and an accent colour in styles/colours.css.
+  topics: {
+    math: { name: 'Math', subtopics: { 'linear-algebra': 'Linear Algebra', probability: 'Probability' } },
+    'ai-ml': { name: 'AI & ML', subtopics: { llms: 'LLMs', 'world-models': 'World Models' } },
+    science: { name: 'Science', subtopics: { psychology: 'Psychology', cogsci: 'CogSci', neuroscience: 'Neuroscience' } },
+  } as Record<string, Topic>,
+
+  music: {
+    description: 'Concerts Brian attended, and his posts about music.',
+    kindLabel: 'Show',
+    yearLabel: 'Year',
+    kinds: { blog: 'Blog', vnso: 'VNSO', sso: 'SSO', others: 'Others' },
+    facts: { date: 'Date', venue: 'Venue', orchestra: 'Orchestra', conductor: 'Conductor', soloists: 'Soloists' },
+    poster: 'Poster',
+    introduction: 'Introduction',
+    programme: 'Programme',
+    interval: 'Interval',
+    soloist: 'Soloist: {name}',
+    performers: 'Performers',
+    orchestra: 'About the orchestra',
+    credits: 'Credits',
+  },
+
+  library: {
+    title: 'Brian’s Library',
+    description: 'The novels Brian has read, presented by Zeph.',
+    shelves: { heavy: 'Brian’s Heavy Hitters', stars: 'Stars', all: 'All books' },
+    zeph: 'Zeph',
+    zephRole: 'The librarian',
+  },
+};
+
+const vi: typeof en = {
+  description: 'Ghi chép về tâm trí, máy\u00a0học, âm nhạc và văn chương.',
+  menuLabel: 'Menu chính',
+  menu: { about: 'Giới thiệu', blog: 'Blog', music: 'Âm nhạc', library: 'Thư viện' },
+
+  notAvailable: 'Chưa có nội dung',
+  contents: 'Mục lục',
+  draft: 'Bản nháp',
+  updated: 'Cập nhật {date}',
+  readTime: '{n} phút đọc',
+  skip: 'Tới nội dung chính',
+  theme: 'Đổi nền sáng/tối',
+  notFound: 'Không tìm thấy trang này',
+  notFoundBody: 'Địa chỉ có thể đã đổi.',
+  home: 'Về trang đầu',
+  all: 'Tất cả',
+
+  about: {
+    intro: 'Tôi là {name}, sinh viên ngành AI tại Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.',
+    partsLabel: 'Các phần của trang',
+    blog: 'Các bài viết về Toán, AI & ML và Khoa học.',
+    music: 'Những buổi hòa nhạc tôi đã dự và các bài viết về âm nhạc.',
+    library: 'Những cuốn tiểu thuyết tôi đã đọc, do Zeph giới thiệu.',
+    sections: { values: 'Giá trị', hopes: 'Hy vọng', experience: 'Kinh nghiệm', contact: 'Liên hệ' },
+  },
+
+  blog: {
+    description: 'Các bài viết về Toán, AI & ML và Khoa học.',
+    topicsLabel: 'Chủ đề',
+    subtopicsLabel: 'Chủ đề con',
+    moreIn: 'Cùng chủ đề',
+  },
+  topics: {
+    math: { name: 'Toán', subtopics: { 'linear-algebra': 'Đại số tuyến tính', probability: 'Xác suất' } },
+    'ai-ml': { name: 'AI & ML', subtopics: { llms: 'LLM', 'world-models': 'World Models' } },
+    science: { name: 'Khoa học', subtopics: { psychology: 'Tâm lý học', cogsci: 'Khoa học nhận thức', neuroscience: 'Khoa học thần kinh' } },
+  },
+
+  music: {
+    description: 'Những buổi hòa nhạc Brian đã dự và các bài viết về âm nhạc.',
+    kindLabel: 'Hiển thị',
+    yearLabel: 'Năm',
+    kinds: { blog: 'Blog', vnso: 'VNSO', sso: 'SSO', others: 'Khác' },
+    facts: { date: 'Ngày', venue: 'Địa điểm', orchestra: 'Dàn nhạc', conductor: 'Chỉ huy', soloists: 'Nghệ sĩ độc tấu' },
+    poster: 'Áp phích',
+    introduction: 'Giới thiệu',
+    programme: 'Chương trình',
+    interval: 'Giải lao',
+    soloist: 'Độc tấu: {name}',
+    performers: 'Nghệ sĩ biểu diễn',
+    orchestra: 'Về dàn nhạc',
+    credits: 'Nguồn',
+  },
+
+  library: {
+    title: 'Thư viện của Brian',
+    description: 'Những cuốn tiểu thuyết Brian đã đọc, do Zeph giới thiệu.',
+    shelves: { heavy: 'Heavy Hitters của Brian', stars: 'Stars', all: 'Tất cả sách' },
+    zeph: 'Zeph',
+    zephRole: 'Người thủ thư',
+  },
+};
+
+export const ui = { en, vi }[LOCALE];
+/** fill('{n} min read', { n: 4 }) → '4 min read' */
+export const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
+export const fmtDate = (d: Date) =>
+  d.toLocaleDateString(LOCALE === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: LOCALE === 'vi' ? 'numeric' : 'short', year: 'numeric', timeZone: 'UTC' });

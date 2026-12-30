@@ -1,0 +1,19 @@
+---
+import Post from '../../../layouts/Post.astro';
+import { LOCALE, ui } from '../../../i18n';
+import { blogEntry, getBlog, topicId } from '../../../lib/entries';
+import { href } from '../../../lib/href';
+export const getStaticPaths = async () =>
+  (await getBlog()).map((p) => ({ params: { topic: topicId(p), post: p.id.split('/').slice(1).join('/') }, props: { p } }));
+const { p } = Astro.props;
+const topic = topicId(p);
+const more = (await getBlog(topic)).filter((x) => x.id !== p.id).slice(0, 3).map(blogEntry);
+---
+<Post post={p} entry={blogEntry(p)} up={href(`/blog/${topic}/`)} {topic}>
+  {more.length > 0 && (
+    <aside class="more" lang={LOCALE} slot="after">
+      <h2 class="label">{ui.blog.moreIn}</h2>
+      <ul>{more.map((x) => <li><a href={x.href} lang={x.lang}>{x.title}</a></li>)}</ul>
+    </aside>
+  )}
+</Post>

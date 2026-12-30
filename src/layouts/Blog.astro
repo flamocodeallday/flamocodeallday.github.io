@@ -1,0 +1,34 @@
+---
+// The blog list, for all topics or for one.
+import Base from './Base.astro';
+import Empty from '../components/Empty.astro';
+import EntryList from '../components/EntryList.astro';
+import Filter from '../components/Filter.astro';
+import { ui } from '../i18n';
+import { TOPICS, topicOf } from '../site';
+import { blogEntry, getBlog } from '../lib/entries';
+import { href } from '../lib/href';
+interface Props { topic?: string }
+const { topic } = Astro.props;
+const t = topic ? topicOf(topic) : undefined;
+const entries = (await getBlog(topic)).map(blogEntry);
+const description = t ? `${t.name}: ${t.subtopics.map((s) => s.name).join(', ')}` : ui.blog.description;
+---
+<Base title={t?.name ?? ui.menu.blog} {description} {topic}>
+  <div class="blog">
+    <header class="topic-head"><h1>{t?.name ?? ui.menu.blog}</h1></header>
+    <nav class="topics" aria-label={ui.blog.topicsLabel}>
+      <ul>
+        <li><a href={href('/blog/')} aria-current={t ? undefined : 'page'}>{ui.all}</a></li>
+        {TOPICS.map((x) => (
+          <li><a href={href(`/blog/${x.id}/`)} aria-current={x.id === topic ? 'page' : undefined}>{x.name}<small>{x.subtopics.map((s) => s.name).join(', ')}</small></a></li>
+        ))}
+      </ul>
+    </nav>
+    <div data-filterable>
+      {t && <Filter name="subtopic" label={ui.blog.subtopicsLabel} options={t.subtopics} />}
+      <EntryList {entries} />
+      <div data-none hidden={entries.length > 0}><Empty /></div>
+    </div>
+  </div>
+</Base>

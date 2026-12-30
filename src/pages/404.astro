@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n';
+import { href } from '../lib/href';
+---
+<Base title={ui.notFound}>
+  <div class="column"><header class="topic-head"><h1>{ui.notFound}</h1><p>{ui.notFoundBody} <a href={href('/')}>{ui.home}</a></p></header></div>
+</Base>

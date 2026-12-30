@@ -1,0 +1,9 @@
+---
+import { motif, type MotifId } from '../lib/motifs';
+interface Props { motif: MotifId; seed?: string; w?: number; h?: number; class?: string }
+const { motif: id, seed = id, w = 400, h = 400, class: cls } = Astro.props;
+---
+<svg class:list={['plate', cls]} data-plate={id} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <rect width={w} height={h} fill="var(--plate)" />
+  <Fragment set:html={motif(id, seed, w, h)} />
+</svg>

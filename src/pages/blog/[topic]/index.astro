@@ -1,0 +1,6 @@
+---
+import Blog from '../../../layouts/Blog.astro';
+import { TOPICS } from '../../../site';
+export const getStaticPaths = () => TOPICS.map((t) => ({ params: { topic: t.id } }));
+---
+<Blog topic={Astro.params.topic} />
