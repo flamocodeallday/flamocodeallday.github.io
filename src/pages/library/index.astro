@@ -15,7 +15,6 @@ type Book = CollectionEntry<'books'>;
 // Newest year first, then the order of Brian's own list.
 const books = (await getCollection('books')).sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order);
 const years = [...new Set(books.map((b) => String(b.data.year)))];
-const tags = Object.entries(l.tags).filter(([id]) => books.some((b) => b.data.tags.includes(id)));
 const shelves = [
   { id: 'heavy', on: 'heavy_hitters', tiers: [books.filter((b) => b.data.shelf === 'heavy')] },
   { id: 'stars', on: 'stars', tiers: [books.filter((b) => b.data.shelf === 'stars')] },
@@ -33,17 +32,14 @@ const speech = Object.entries(lines).map(([id, raw]) => {
   return { on: id.replace(/_\d$/, ''), html };
 });
 const speaks = (on: string) => speech.some((s) => s.on === on);
-const attrs = (b: Book) => ({ 'data-book': b.id, 'data-year': b.data.year, 'data-tags': b.data.tags.join(' ') });
+const attrs = (b: Book) => ({ 'data-book': b.id, 'data-year': b.data.year });
 ---
 <Base title={l.title} description={l.description} part="library">
   <script is:inline>document.documentElement.classList.add('js');</script>
   <div class="hall library">
     <div class="books">
       <header class="topic-head"><h1>{l.title}</h1></header>
-      <div role="group" aria-label={l.filtersLabel}>
-        <Filter name="year" label={l.yearLabel} options={years.map((y) => ({ id: y, name: y }))} />
-        <Filter name="tag" label={l.tagLabel} options={tags.map(([id, name]) => ({ id, name }))} />
-      </div>
+      <Filter name="year" label={l.yearLabel} options={years.map((y) => ({ id: y, name: y }))} />
       {shelves.map(({ id, on, tiers }) => (
         <section class="shelf" id={id} aria-labelledby={`${id}-name`}>
           {tiers.length > 1 && <h2 id={`${id}-name`}>{l.shelves[id]}</h2>}
@@ -80,6 +76,7 @@ const attrs = (b: Book) => ({ 'data-book': b.id, 'data-year': b.data.year, 'data
                 <dt>{l.facts.year}</dt><dd>{b.year}</dd>
                 <dt>{l.facts.languages}</dt><dd>{b.languages.map((x) => l.languages[x] ?? x).join(', ')}</dd>
               </dl>
+              <ul class="tags" aria-label={l.tagsLabel}>{b.tags.map((tag) => <li>#{tag}</li>)}</ul>
             </div>
             <div class="text">
               <h3>{l.summary}</h3>

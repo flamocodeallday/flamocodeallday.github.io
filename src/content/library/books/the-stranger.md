@@ -4,7 +4,7 @@ author: "Albert Camus"
 order: 3
 year: 2024
 languages: ["Vietnamese","English"]
-tags: ["classics","philosophy"]
+tags: ["Classics","Philosophy","French Literature"]
 cover: "../covers/the-stranger.webp"
 summary: "Published in 1942 by French author Albert Camus, The Stranger has long been considered a classic of twentieth-century literature. Through this story of an ordinary man drawn into a murder on an Algerian beach, Camus explores what he termed \"the nakedness of man faced with the absurd.\""
 source: "https://www.goodreads.com/book/show/49552.The_Stranger"

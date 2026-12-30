@@ -1,4 +1,4 @@
-/* The Library page. The address holds the year, the tag and the open book; everything shown follows from it.
+/* The Library page. The address holds the year and the open book; everything shown follows from it.
    Zeph speaks about the open book if he has a line for it, and about `topic` when no book is open. */
 const $ = <T extends HTMLElement>(sel: string, from: ParentNode = document) => from.querySelector<T>(sel)!;
 const $$ = <T extends HTMLElement>(sel: string, from: ParentNode = document) => [...from.querySelectorAll<T>(sel)];
@@ -19,11 +19,9 @@ let opener: HTMLElement | null = null; // the book on the shelf that was tapped
 function read() {
   const q = new URL(location.href).searchParams;
   const known = (name: string) => (values(name).some((b) => b.dataset.value === q.get(name)) ? q.get(name)! : '');
-  const year = known('year'), fits = (li: HTMLElement, tag: string) => (!year || li.dataset.year === year) && (!tag || li.dataset.tags!.split(' ').includes(tag));
-  let tag = known('tag');
-  if (!books.some((li) => fits(li, tag))) tag = '';
-  const book = books.find((li) => li.dataset.book === q.get('book') && fits(li, tag))?.dataset.book ?? '';
-  return { year, tag, book, fits };
+  const year = known('year'), fits = (li: HTMLElement) => !year || li.dataset.year === year;
+  const book = books.find((li) => li.dataset.book === q.get('book') && fits(li))?.dataset.book ?? '';
+  return { year, book, fits };
 }
 function write(change: Record<string, string>, push = false) {
   const url = new URL(location.href);
@@ -34,12 +32,10 @@ function write(change: Record<string, string>, push = false) {
 }
 
 function show() {
-  const { year, tag, book, fits } = read();
-  for (const name of ['year', 'tag'])
-    for (const b of values(name)) b.setAttribute('aria-pressed', String(b.dataset.value === (name === 'year' ? year : tag)));
-  for (const b of values('tag')) b.hidden = !books.some((li) => fits(li, b.dataset.value!));
+  const { year, book, fits } = read();
+  for (const b of values('year')) b.setAttribute('aria-pressed', String(b.dataset.value === year));
   for (const li of books) {
-    li.hidden = !fits(li, tag);
+    li.hidden = !fits(li);
     li.dataset.book === book ? $('a', li).setAttribute('aria-current', 'true') : $('a', li).removeAttribute('aria-current');
   }
   for (const box of [...$$('.shelf'), ...tiers]) box.hidden = !$$('li', box).some((li) => !li.hidden);
@@ -62,7 +58,6 @@ function show() {
   $<HTMLButtonElement>('[data-step="1"]').disabled = step >= said.length - 1;
   const count = $('[data-count]');
   count.textContent = count.dataset.count!.replace('{n}', String(step + 1)).replace('{total}', String(said.length));
-  zeph.classList.toggle('presents', !!book);
   zeph.classList.toggle('silent', !said.length);
 }
 
@@ -98,15 +93,12 @@ for (const li of books) $('a', li).addEventListener('click', (e) => {
   open(e.currentTarget as HTMLElement);
 });
 for (const b of $$<HTMLButtonElement>('[data-filter] button')) b.addEventListener('click', () => {
-  const name = b.closest<HTMLElement>('[data-filter]')!.dataset.filter!, value = b.dataset.value!;
-  if (name === 'year') {
-    write({ year: value, book: '' });
-    topic = lines(`year_${value}`).length ? `year_${value}` : 'greeting';
-    step = lines(topic).length - 1; // back to the last greeting, not the first
-    if (value) putAway(false);
-  } else write({ tag: value }); // Zeph has nothing to add about a tag
+  const value = b.dataset.value!;
+  write({ year: value, book: '' });
+  topic = lines(`year_${value}`).length ? `year_${value}` : 'greeting';
+  step = lines(topic).length - 1; // back to the last greeting, not the first
+  if (value) putAway(false);
   show();
-  write({}); // tidy away a tag that this year does not have
 });
 for (const b of $$<HTMLButtonElement>('[data-say]')) b.addEventListener('click', () => {
   write({ book: '' }); topic = b.dataset.say!; step = 0;

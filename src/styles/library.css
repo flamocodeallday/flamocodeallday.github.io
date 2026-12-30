@@ -44,6 +44,7 @@ html[data-part='library'] .shelf .season { grid-template-columns: var(--axis) mi
 .desk .author { font: 400 1.1rem/1.5 var(--serif); color: var(--soft); margin-top: 0.35rem; }
 .desk .facts { margin-top: 1.1rem; gap: 0.2rem 1.5rem; }
 .desk .facts dt { color: var(--gold); font-size: 0.92rem; line-height: 1.63; }
+.tags { list-style: none; padding: 0; margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; color: var(--soft); font-size: 0.95rem; }
 .desk h3 { font: 400 1.25rem/1.4 var(--display); margin-top: 1.4rem; }
 .desk h3 + p { margin-top: 0.3rem; }
 .desk .credit { font: 400 0.95rem/1.5 var(--sans); color: var(--soft); margin-top: 0.4rem; }
@@ -66,11 +67,13 @@ html[data-part='library'] .shelf .season { grid-template-columns: var(--axis) mi
 .rule { fill: none; stroke: var(--gold); stroke-width: 1.6; }
 .hair { fill: #12131a; } .shine { fill: #46516b; } .part { fill: var(--skin-dark); } .silver { fill: #ccd0d6; }
 
+.frame { fill: none; stroke: #2a2f3a; stroke-width: 4.6; stroke-linejoin: round; stroke-linecap: round; } .glint { fill: #fff; opacity: 0.22; }
+.steel { fill: #cdd3da; } .steel-dark { fill: #858d99; } .dial { fill: #10151f; } .watch { stroke: var(--pen); stroke-width: 1.5; }
+.links, .hands { fill: none; stroke: #707886; stroke-width: 1; } .hands { stroke: #eef1f4; stroke-width: 1.2; }
+
 .zeph { position: sticky; top: 1rem; }
 .figure { overflow: hidden; mask-image: linear-gradient(#000 calc(100% - 4.5rem), transparent); }
-.figure svg { width: 100%; height: auto; }
-.pose { transition: opacity 0.3s; }
-.zeph:not(.presents) .presenting, .zeph.presents .waiting { opacity: 0; }
+.figure svg { height: 27rem; width: auto; margin-inline: auto; }
 /* On a low screen a long speech takes room from the lower part of the figure, so that it always fits */
 @media (min-width: 62.01rem) {
   .js .zeph { display: flex; flex-direction: column; max-height: calc(100vh - 2rem); }
@@ -104,18 +107,21 @@ html[data-part='library'] .shelf .season { grid-template-columns: var(--axis) mi
   html[data-part='library'] .library { display: block; }
   html[data-part='library'] .shelf .season { grid-template-columns: minmax(0, 1fr); }
   .shelf h2[id] { padding: 1.8rem 0 0; }
-  .covers { padding: 1.4rem 0 2rem; }
+  .covers { padding: 1.4rem calc(4.4rem - var(--pad)) 2rem 0; }
 
   /* Zeph's card at the bottom of the screen, his head and shoulders above it */
   html.js[data-part='library'] footer.site { padding-bottom: 8.5rem; }
   .js .zeph { position: fixed; z-index: 5; inset: auto 0 0; pointer-events: none; }
   .js .zeph > * { pointer-events: auto; }
-  .js .figure { width: 9.5rem; height: 7.4rem; margin: 0 0 0 auto; mask: none; pointer-events: none !important; }
-  .js .figure svg { width: 21.5rem; max-width: none; margin: -1.1rem 0 0 -9.1rem; }
+  .js .figure { width: 9.6rem; height: 7.4rem; margin: 0 0.3rem 0 auto; mask: none; pointer-events: none !important; }
+  .js .figure svg { width: 14.4rem; height: auto; max-width: none; margin: -1.1rem 0 0 -3.5rem; }
   .js .counter { max-height: min(62vh, 34rem); overflow-y: auto; overscroll-behavior: contain; padding: 0.8rem var(--pad) calc(1rem + env(safe-area-inset-bottom)); background: var(--wash); border-top: 1px solid var(--gold); }
   .js .counter > .close { display: grid; position: sticky; z-index: 1; top: 0; float: right; margin: -0.4rem -0.8rem 0 0.4rem; background: var(--wash); }
   .away .counter { display: none; }
-  .away .call { display: block; position: absolute; right: 0; bottom: 0; width: 9.5rem; height: 7.4rem; background: none; border: 0; }
+  /* Put away, he is a small round portrait in the corner. The covers keep clear of that strip. */
+  .js .away .figure { width: 3.25rem; height: 3.25rem; margin: 0 0.5rem 0.6rem auto; border: 1px solid var(--gold); border-radius: 50%; background: var(--wash); }
+  .js .away .figure svg { width: 8.1rem; margin: -0.6rem 0 0 -3.05rem; }
+  .away .call { display: block; position: absolute; right: 0.5rem; bottom: 0.6rem; width: 3.25rem; height: 3.25rem; border: 0; border-radius: 50%; background: none; }
 
   .counter .desk { animation: none; }
   .counter .desk .close { display: none; }
@@ -134,6 +140,5 @@ html[data-part='library'] .shelf .season { grid-template-columns: var(--axis) mi
   #stars { --name: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pose { transition: none; }
   .js .desk { animation: none; }
 }

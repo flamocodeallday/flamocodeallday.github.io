@@ -28,7 +28,7 @@ const en = {
     partsLabel: 'Parts of this site',
     blog: 'My posts on Math, AI & ML and Science.',
     music: 'Concerts I have attended, and my posts about music.',
-    library: 'The novels I have read, presented by Zeph.',
+    library: 'The books I have read, presented by Zeph.',
     sections: { values: 'Values', hopes: 'Hopes', experience: 'Experience', contact: 'Contact' },
   },
 
@@ -68,7 +68,7 @@ const en = {
 
   library: {
     title: 'Brian’s Library',
-    description: 'The novels Brian has read, presented by Zeph.',
+    description: 'The books Brian has read, presented by Zeph.',
     shelves: { heavy: 'Brian’s Heavy Hitters', stars: 'Stars', all: 'All books' },
     zeph: 'Zeph',
     zephRole: 'The librarian',
@@ -77,14 +77,8 @@ const en = {
     next: 'Next',
     showZeph: 'Show Zeph',
     close: 'Close',
-    filtersLabel: 'Find a book',
     yearLabel: 'Year read',
-    tagLabel: 'Tag',
-    // The filters. scripts/import-library.mjs says which Goodreads genres lead to each.
-    tags: {
-      classics: 'Classics', philosophy: 'Philosophy', romance: 'Romance', mystery: 'Mystery & Thriller',
-      historical: 'Historical', drama: 'Drama & Plays', childhood: 'Childhood & Animals', speculative: 'Speculative',
-    },
+    tagsLabel: 'Tags',
     booksLabel: 'About each book',
     cover: 'Cover of {title}',
     facts: { year: 'Year read', languages: 'Language' },
@@ -117,7 +111,7 @@ const vi: typeof en = {
     partsLabel: 'Các phần của trang',
     blog: 'Các bài viết về Toán, AI & ML và Khoa học.',
     music: 'Những buổi hòa nhạc tôi đã dự và các bài viết về âm nhạc.',
-    library: 'Những cuốn tiểu thuyết tôi đã đọc, do Zeph giới thiệu.',
+    library: 'Những cuốn sách tôi đã đọc, do Zeph giới thiệu.',
     sections: { values: 'Giá trị', hopes: 'Hy vọng', experience: 'Kinh nghiệm', contact: 'Liên hệ' },
   },
 
@@ -155,7 +149,7 @@ const vi: typeof en = {
 
   library: {
     title: 'Thư viện của Brian',
-    description: 'Những cuốn tiểu thuyết Brian đã đọc, do Zeph giới thiệu.',
+    description: 'Những cuốn sách Brian đã đọc, do Zeph giới thiệu.',
     shelves: { heavy: 'Heavy Hitters của Brian', stars: 'Stars', all: 'Tất cả sách' },
     zeph: 'Zeph',
     zephRole: 'Người thủ thư',
@@ -164,13 +158,8 @@ const vi: typeof en = {
     next: 'Tiếp',
     showZeph: 'Gọi Zeph',
     close: 'Đóng',
-    filtersLabel: 'Tìm sách',
     yearLabel: 'Năm đọc',
-    tagLabel: 'Thể loại',
-    tags: {
-      classics: 'Kinh điển', philosophy: 'Triết học', romance: 'Lãng mạn', mystery: 'Bí ẩn & Giật gân',
-      historical: 'Lịch sử', drama: 'Kịch & Chính kịch', childhood: 'Tuổi thơ & Động vật', speculative: 'Kỳ ảo & Giả tưởng',
-    },
+    tagsLabel: 'Thể loại',
     booksLabel: 'Về từng cuốn sách',
     cover: 'Bìa sách {title}',
     facts: { year: 'Năm đọc', languages: 'Ngôn ngữ' },

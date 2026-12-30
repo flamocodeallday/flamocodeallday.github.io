@@ -69,7 +69,7 @@ const concerts = defineCollection({
 });
 /** Text about an orchestra. The file name is the concert group. */
 const orchestras = defineCollection({ loader: md('music/orchestras'), schema: z.strictObject({ name: z.string() }) });
-/** Library: one file per book. `order` is its place in Brian's own list, `tags` uses the keys in i18n.ts. */
+/** Library: one file per book. `order` is its place in Brian's own list, `tags` are its three hashtags. */
 const books = defineCollection({
   loader: md('library/books'),
   schema: ({ image }) => z.strictObject({
@@ -79,7 +79,7 @@ const books = defineCollection({
     year: z.number(),
     languages: z.array(z.string()).min(1),
     shelf: z.enum(['heavy', 'stars']).optional(),
-    tags: z.array(z.enum(Object.keys(ui.library.tags) as [string, ...string[]])).min(1),
+    tags: z.array(z.string()).length(3),
     cover: image(),
     summary: z.string(),
     source: z.url().optional(), // the Goodreads page the summary comes from

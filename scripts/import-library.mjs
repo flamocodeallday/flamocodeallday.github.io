@@ -8,16 +8,22 @@ const SRC = new URL('../../literature/', import.meta.url), OUT = new URL('../src
 for (const d of ['books', 'covers']) mkdirSync(new URL(`${d}/`, OUT), { recursive: true });
 const read = (url) => readFileSync(url, 'utf8').replace(/\r/g, '');
 
-// The eight filters, and the Goodreads genres that lead to each. The names shown are in src/i18n.ts.
+// Brian's three hashtags for each book, in his order.
 const TAGS = {
-  classics: ['Classics'],
-  philosophy: ['Philosophy'],
-  romance: ['Romance', 'Contemporary Romance'],
-  mystery: ['Mystery', 'Thriller', 'Mystery Thriller', 'Horror'],
-  historical: ['Historical', 'Historical Fiction'],
-  drama: ['Drama', 'Plays', 'Theatre'],
-  childhood: ['Childrens', 'Animals', 'Dogs'],
-  speculative: ['Fantasy', 'Dystopia', 'Science Fiction'],
+  'my-sweet-orange-tree': ['Classics', 'Childrens', 'Brazil'],
+  'my-annihilation': ['Thriller', 'Mystery', 'Japanese Literature'],
+  'the-stranger': ['Classics', 'Philosophy', 'French Literature'],
+  'the-alchemist': ['Classics', 'Fantasy', 'Philosophy'],
+  'the-sweetness-at-the-bottom-of-the-pie': ['Mystery', 'Historical Fiction', 'Young Adult'],
+  'sense-and-sensibility': ['Classics', 'Romance', 'Historical Fiction'],
+  'kane-and-abel': ['Historical Fiction', 'Thriller', 'Drama'],
+  'the-first-time': ['Romance', 'Family', 'Contemporary'],
+  'the-fountainhead': ['Philosophy', 'Architecture', 'Classics'],
+  '7-years-later': ['Thriller', 'Romance', 'France'],
+  'white-bim-black-ear': ['Classics', 'Animals', 'Russian Literature'],
+  'the-miser': ['Plays', 'Classics', 'France'],
+  'white-nights': ['Romance', 'Short Stories', 'Russian Literature'],
+  'anthem': ['Dystopia', 'Philosophy', 'Science Fiction'],
 };
 
 // These summaries are Brian's own edit, or short enough to show whole.
@@ -59,13 +65,14 @@ for (const [i, block] of books.entries()) {
     else if (key) at[key] += `\n${line}`;
   }
   for (const k in at) at[k] = at[k].trim();
-  const slug = at.cover.replace(/\.\w+$/, ''), genres = at.genres.split(', ');
+  const slug = at.cover.replace(/\.\w+$/, '');
+  if (!TAGS[slug]) throw new Error(`${slug}: give it three hashtags in TAGS in scripts/import-library.mjs`);
   const image = sharp(fileURLToPath(new URL(at.cover, SRC)));
   await image.clone().resize({ width: 320, withoutEnlargement: true }).webp({ quality: 82 }).toFile(fileURLToPath(new URL(`covers/${slug}.webp`, OUT)));
   const data = {
     title, author: at.author, order: i + 1, year: Number(at.read), languages: at['read in'].split(', '),
     shelf: { 'super star': 'heavy', star: 'stars' }[star],
-    tags: Object.keys(TAGS).filter((t) => TAGS[t].some((g) => genres.includes(g))),
+    tags: TAGS[slug],
     cover: `../covers/${slug}.webp`,
     summary: summary(slug, at.summary), source: at.summary_source?.match(/\((.+)\)$/)?.[1], thoughts: at.thoughts,
   };

@@ -1,8 +1,7 @@
 ---
-/* Zeph from head to thigh, in two poses: waiting with one hand behind his back, and bowing slightly to hold out a book.
+/* Zeph from head to thigh: upright, one hand behind his back, a book in the other, thin glasses and a steel watch.
    Drawn as an old comic plate is: flat colour, one hard-edged shadow, then ink. No blur and no gradients.
-   The light comes from his left, our left. library.css fades between the poses. */
-const poses = ['waiting', 'presenting'] as const;
+   The light comes from his left, our left. */
 
 /** A stroke of the pen: thin at both ends, `w` wide in the middle. */
 const ink = (x0: number, y0: number, cx: number, cy: number, x1: number, y1: number, w: number) => {
@@ -20,19 +19,19 @@ const lapel = 'M229 209C219 220 209 233 200 246L191 238L178 254C184 304 204 348 
 const legL = 'M176 440C172 510 178 620 188 752H243C246 660 250 590 251 500V430Z';
 const legR = 'M324 440C328 510 320 620 312 752H257C254 660 250 590 249 500V430Z';
 const armBack = 'M342 217C360 222 371 244 375 282C380 322 386 362 387 392C388 412 378 428 360 434C344 439 328 436 316 430L322 396C332 394 339 386 340 372C341 338 336 300 328 262Z';
-const armDown = 'M158 217C141 223 132 247 128 288C122 334 114 378 111 422C109 456 109 486 111 512L145 515C148 482 152 444 158 404C166 362 176 304 174 262Z';
-const armOut = 'M158 217C138 223 125 243 114 268C102 298 86 322 72 336C54 338 30 332 8 322L-3 357C28 374 62 384 90 380C112 376 128 354 142 328C156 304 170 290 175 262Z';
+const armDown = 'M158 217C141 223 132 247 128 288C122 334 114 378 111 422C109 452 109 476 110 498L147 501C149 476 152 444 158 404C166 362 176 304 174 262Z';
 const face = 'M-108 120C-117 172 -112 214 -101 246C-92 292 -64 350 -28 370C-12 378 12 378 28 369C62 350 88 298 98 250C112 220 118 170 112 118C96 60 40 44 0 46C-44 44 -92 62 -108 120Z';
 const hair = 'M-113 190C-126 128 -118 58 -66 24C-24 -4 50 -6 90 26C122 58 130 124 118 192L109 190C110 158 105 132 94 112C88 96 80 82 68 72C54 74 36 84 16 84C-6 84 -22 76 -38 72C-54 74 -72 88 -82 104C-96 128 -103 156 -104 190Z';
 ---
 <div class="figure">
-<svg viewBox="-135 0 555 690" aria-hidden="true">
+<svg viewBox="35 0 370 690" aria-hidden="true">
   <defs>
     <clipPath id="c-face"><path d={face} /></clipPath><clipPath id="c-hair"><path d={hair} /></clipPath><clipPath id="c-coat"><path d={coat} /></clipPath>
     <clipPath id="c-legl"><path d={legL} /></clipPath><clipPath id="c-legr"><path d={legR} /></clipPath>
-    <clipPath id="c-down"><path d={armDown} /></clipPath><clipPath id="c-out"><path d={armOut} /></clipPath><clipPath id="c-back"><path d={armBack} /></clipPath>
+    <clipPath id="c-down"><path d={armDown} /></clipPath><clipPath id="c-back"><path d={armBack} /></clipPath>
+  </defs>
 
-    <g id="z-legs">
+    <g>
       <path class="cloth-dim line" d={legL} /><path class="cloth-dark line" d={legR} />
       <g clip-path="url(#c-legl)">
         <path class="cloth-dark" d="M170 430H256V752H232C238 660 236 560 226 484C210 490 190 480 170 466Z" />
@@ -46,7 +45,7 @@ const hair = 'M-113 190C-126 128 -118 58 -66 24C-24 -4 50 -6 90 26C122 58 130 12
       </g>
     </g>
 
-    <g id="z-back">
+    <g>
       <path class="cloth-dark line" d={armBack} />
       <g clip-path="url(#c-back)">
         <path class="cloth" d="M352 228C366 270 370 330 376 378C380 340 372 262 364 232Z" />
@@ -54,7 +53,7 @@ const hair = 'M-113 190C-126 128 -118 58 -66 24C-24 -4 50 -6 90 26C122 58 130 12
       </g>
     </g>
 
-    <g id="z-trunk">
+    <g>
       {/* Shirt, tie, waistcoat */}
       <path class="linen" d="M222 180H278L286 210C284 250 270 296 250 334C230 296 216 250 214 210Z" />
       <path class="linen-dark" d="M262 206L284 204C284 250 270 296 250 334C258 290 264 250 262 206Z" />
@@ -97,7 +96,7 @@ const hair = 'M-113 190C-126 128 -118 58 -66 24C-24 -4 50 -6 90 26C122 58 130 12
       <path class="cloth line" d="M312 287L342 283L343 290L313 294Z" />
     </g>
 
-    <g id="z-neck">
+    <g>
       <path class="skin-dark" d="M226 140H275L277 186C266 200 236 200 225 186Z" /><path class="skin" d="M226 156C230 166 236 173 243 177L240 194L225 184Z" />
       <path class="ink" d={pen([272, 158, 266, 176, 256, 188, 2.4])} />
       {/* A turned-down collar and the knot */}
@@ -106,110 +105,84 @@ const hair = 'M-113 190C-126 128 -118 58 -66 24C-24 -4 50 -6 90 26C122 58 130 12
       <path class="linen" d="M277 174C272 182 267 186 260 189L266 199C274 190 279 182 277 174Z" />
     </g>
 
-    {/* The book he carries, upright, with its middle at 0 0 */}
-    <g id="z-book">
+    {/* Head: drawn three times larger, turned a little towards the books */}
+    <g class="head" transform="translate(248 36) scale(.345)">
+      <path class="skin-dark line" d="M108 176C122 160 136 172 134 198C132 226 122 250 108 252C102 230 102 200 108 176Z" /><path class="ink" d={pen([113, 188, 128, 196, 117, 218, 4], [118, 214, 122, 228, 111, 240, 4])} />
+      <path class="skin line" d="M-106 178C-116 168 -124 180 -122 200C-120 222 -112 242 -102 246Z" />
+      <path class="skin line" d={face} />
+      <g clip-path="url(#c-face)">
+        {/* Light on brow, cheekbone and chin */}
+        <path class="skin-lit" d="M-86 112C-60 92 -10 92 6 104C2 128 -40 134 -84 132ZM-92 214C-74 208 -52 216 -44 228C-54 240 -78 242 -92 234ZM-30 342C-18 337 -6 339 -2 346C-10 354 -24 354 -30 348Z" />
+        {/* One shadow: under the hair, down the far side, the hollow of the cheek, the sockets, the nose, the lip */}
+        <path class="skin-dark" d="M-114 90C-92 98 -84 104 -78 94C-60 78 -34 82 -14 90C20 96 50 86 66 82C82 100 88 130 92 164C84 188 92 214 82 238C70 252 66 276 60 298C50 322 30 342 22 380H130V40H-114Z" />
+        <path class="skin-dark" d="M-104 240C-88 252 -80 272 -72 296C-64 322 -46 344 -26 362L-30 376L-110 360Z" />
+        <path class="skin-dark" d="M-92 164C-72 156 -46 158 -32 168C-28 178 -34 184 -40 182C-52 168 -76 168 -90 178ZM8 168C26 158 66 158 86 168L82 180C68 168 36 168 20 184C10 184 6 176 8 168Z" />
+        <path class="skin-dark" d="M-6 168C2 196 6 222 14 240C16 252 6 257 -6 256C-2 236 -10 200 -8 176ZM-34 314C-22 318 -4 318 10 312C4 324 -26 326 -34 314Z" />
+        {/* Hatching on the far cheek and under the near cheekbone */}
+        <path class="ink" d={hatch(8, [88, 236, 74, 250, 66, 264, 2], [62, 306, 48, 324, 32, 338, 2])} />
+        <path class="ink" d={hatch(6, [-98, 262, -88, 266, -82, 276, 1.8], [-72, 326, -62, 330, -56, 340, 1.8])} />
+        {/* Age: brow, corners of the eyes, folds from nose to mouth */}
+        <path class="ink" d={pen([-64, 116, -10, 104, 48, 116, 1.8], [-52, 132, -10, 124, 30, 132, 1.6], [-6, 150, -4, 158, -8, 165, 1.6],
+          [-90, 186, -100, 184, -107, 176, 1.8], [-90, 194, -100, 198, -108, 196, 1.8], [85, 186, 94, 184, 100, 176, 1.8], [85, 194, 95, 199, 102, 198, 1.8],
+          [-46, 250, -64, 262, -68, 288, 3], [18, 250, 40, 262, 46, 286, 3], [-24, 352, -10, 347, 6, 352, 1.8])} />
+      </g>
+      {/* Eyes */}
+      {[{ x: -61, w: 21 }, { x: 43, w: 23 }].map(({ x, w }, i) => (
+        <g transform={`translate(${x} 184)`}>
+          <path fill={i ? '#dccdbd' : '#f4e9d8'} d={`M${-w} 2C${-w * 0.5} -11 ${w * 0.5} -12 ${w} 1C${w * 0.5} 9 ${-w * 0.5} 10 ${-w} 2Z`} />
+          <circle cx={-3} cy="-1.5" r="9" fill="#5a3f28" /><circle cx={-3} cy="-1.5" r="5.4" fill="#120a08" /><circle cx={-6} cy="-5" r="2.6" fill="#fff4dc" />
+          <path class="ink" d={`M${-w - 5} 4C${-w * 0.5} -13 ${w * 0.5} -14 ${w + 5} 2C${w * 0.5} -8 ${-w * 0.5} -7 ${-w - 5} 4Z`} />
+          <path class="ink" d={pen([-w + 1, -12, 0, -26, w, -12, 1.6], [-w + 4, 8, 0, 14, w - 3, 7, 1.4], [-w + 2, 18, 0, 28, w - 1, 16, 1.6])} />
+        </g>
+      ))}
+      {/* Brows: the far one is raised a little */}
+      <path class="ink" d="M-93 160C-82 146 -52 144 -31 156C-34 163 -38 164 -44 162C-60 156 -78 156 -93 160Z" />
+      <path class="ink" d="M14 152C30 138 62 137 81 153C70 149 40 147 22 160C16 161 13 157 14 152Z" />
+      {/* Nose: long, with a slight bridge */}
+      <path class="skin-lit" d="M-19 172C-20 194 -23 214 -24 234C-20 240 -14 238 -13 232C-13 210 -13 192 -13 172Z" />
+      <path class="ink" d={pen([-38, 236, -48, 250, -31, 255, 2.4], [9, 234, 20, 250, 4, 255, 2.8], [-33, 255, -13, 268, 6, 255, 3], [-7, 178, 0, 206, 9, 232, 1.6])} />
+      <path class="ink" d="M-32 254C-29 249 -24 250 -22 255C-25 258 -29 258 -32 254ZM-4 255C-1 250 3 250 5 254C2 258 -2 258 -4 255Z" />
+      {/* Mouth: closed, one corner a little higher */}
+      <path fill="#a8604f" d="M-46 296C-34 293 -22 290 -13 292C-4 290 12 290 26 292C14 298 0 299 -13 299C-26 299 -38 299 -46 296Z" /><path fill="#c48370" d="M-38 299C-26 301 0 301 18 297C8 306 -4 308 -13 308C-24 308 -32 305 -38 299Z" />
+      <path class="ink" d={pen([-55, 291, -14, 307, 36, 285, 3.4], [-55, 286, -60, 293, -52, 300, 2], [35, 279, 43, 286, 37, 294, 2])} />
+      {/* Glasses: a thin steel frame, a glint on each lens */}
+      <path class="glint" d="M-74 204L-54 166H-46L-66 204ZM30 204L50 166H58L38 204Z" />
+      <path class="frame" d="M-90 172C-90 164 -84 162 -61 162C-38 162 -31 164 -31 173C-31 194 -40 207 -61 207C-81 207 -90 194 -90 172ZM14 173C14 164 21 162 45 162C69 162 76 164 76 172C76 194 66 207 45 207C24 207 14 194 14 173ZM-31 175C-22 167 5 167 14 175M-90 173L-107 178M76 173L112 180" />
+      {/* Hair: black, a clean side parting, combed flat; silver only at the temples */}
+      <path class="hair line" d={hair} />
+      <g clip-path="url(#c-hair)">
+        <path class="shine" d="M-34 66C-20 38 30 22 78 40C48 34 6 42 -10 72C-20 74 -30 72 -34 66ZM22 80C36 62 66 56 92 74C72 66 50 70 38 80ZM-96 92C-94 66 -84 48 -68 38C-78 56 -84 74 -84 94Z" />
+        <path class="shine" d={pen([-44, 62, -22, 26, 40, 16, 2.4], [2, 78, 22, 52, 82, 52, 2.2], [-104, 130, -108, 100, -96, 74, 2.4], [112, 138, 112, 104, 96, 74, 2.4])} />
+        <path class="part" d={pen([-62, 88, -62, 48, -26, 12, 2.6])} />
+        <path class="silver" d={pen([-111, 190, -118, 160, -104, 132, 3], [-107, 188, -110, 164, -96, 134, 2.2], [-116, 176, -120, 150, -112, 122, 2], [113, 190, 119, 160, 106, 130, 3], [109, 184, 112, 160, 99, 130, 2], [118, 172, 122, 148, 113, 118, 2])} />
+      </g>
+    </g>
+
+
+    {/* The arm at his side */}
+    <g>
+      <path class="cloth line" d={armDown} />
+      <g clip-path="url(#c-down)">
+        <path class="cloth-lit" d="M162 214C140 222 130 248 126 288C120 334 112 378 109 422C107 456 107 486 109 512H120C120 470 124 420 132 370C140 320 142 262 168 226Z" />
+        <path class="cloth-dark" d="M176 262C166 310 152 360 146 404C140 444 138 482 136 516H150L180 300Z" />
+        <path class="ink" d={pen([114, 372, 132, 386, 156, 380, 4], [116, 358, 132, 368, 150, 362, 2.6], [112, 392, 126, 402, 144, 400, 3], [130, 256, 146, 268, 166, 262, 3], [112, 488, 124, 494, 138, 490, 2])} />
+        <path class="ink" d={hatch(7, [140, 416, 146, 420, 156, 418, 1.3], [134, 466, 142, 470, 152, 468, 1.3])} />
+      </g>
+      {/* He carries the book flat against his side, his fingers round its lower edge */}
+      <g transform="translate(133 573) rotate(94)">
       <path class="linen line" d="M-34 -50L40 -53V55L-34 57Z" /><path class="ink" d={pen([-30, 55, 0, 53, 38, 52.5, 0.8], [39, -46, 38, 0, 38.5, 48, 0.8])} />
       <path class="book line" d="M-38 -55H34V52H-38Z" /><path class="book-dark" d="M-38 -55H-27V52H-38Z" />
       <path class="rule" d="M-20 -47H26V44H-20ZM-10 -26H16M-5 -19H11" />
-    </g>
-  </defs>
-
-  {poses.map((pose) => {
-    const bow = pose === 'presenting', gaze = bow ? -5 : 0;
-    return (
-      <g class={`pose ${pose}`}>
-        <use href="#z-legs" />
-        <g transform={bow ? 'rotate(-7 250 520)' : undefined}>
-          <use href="#z-back" />
-          <use href="#z-trunk" />
-          <use href="#z-neck" />
-          {/* Head: drawn three times larger, turned a little towards the books */}
-          <g class="head" transform={`translate(248 36) ${bow ? 'rotate(-5 0 130) ' : ''}scale(.345)`}>
-            <path class="skin-dark line" d="M108 176C122 160 136 172 134 198C132 226 122 250 108 252C102 230 102 200 108 176Z" /><path class="ink" d={pen([113, 188, 128, 196, 117, 218, 4], [118, 214, 122, 228, 111, 240, 4])} />
-            <path class="skin line" d="M-106 178C-116 168 -124 180 -122 200C-120 222 -112 242 -102 246Z" />
-            <path class="skin line" d={face} />
-            <g clip-path="url(#c-face)">
-              {/* Light on brow, cheekbone and chin */}
-              <path class="skin-lit" d="M-86 112C-60 92 -10 92 6 104C2 128 -40 134 -84 132ZM-92 214C-74 208 -52 216 -44 228C-54 240 -78 242 -92 234ZM-30 342C-18 337 -6 339 -2 346C-10 354 -24 354 -30 348Z" />
-              {/* One shadow: under the hair, down the far side, the hollow of the cheek, the sockets, the nose, the lip */}
-              <path class="skin-dark" d="M-114 90C-92 98 -84 104 -78 94C-60 78 -34 82 -14 90C20 96 50 86 66 82C82 100 88 130 92 164C84 188 92 214 82 238C70 252 66 276 60 298C50 322 30 342 22 380H130V40H-114Z" />
-              <path class="skin-dark" d="M-104 240C-88 252 -80 272 -72 296C-64 322 -46 344 -26 362L-30 376L-110 360Z" />
-              <path class="skin-dark" d="M-92 164C-72 156 -46 158 -32 168C-28 178 -34 184 -40 182C-52 168 -76 168 -90 178ZM8 168C26 158 66 158 86 168L82 180C68 168 36 168 20 184C10 184 6 176 8 168Z" />
-              <path class="skin-dark" d="M-6 168C2 196 6 222 14 240C16 252 6 257 -6 256C-2 236 -10 200 -8 176ZM-34 314C-22 318 -4 318 10 312C4 324 -26 326 -34 314Z" />
-              {/* Hatching on the far cheek and under the near cheekbone */}
-              <path class="ink" d={hatch(8, [88, 236, 74, 250, 66, 264, 2], [62, 306, 48, 324, 32, 338, 2])} />
-              <path class="ink" d={hatch(6, [-98, 262, -88, 266, -82, 276, 1.8], [-72, 326, -62, 330, -56, 340, 1.8])} />
-              {/* Age: brow, corners of the eyes, folds from nose to mouth */}
-              <path class="ink" d={pen([-64, 116, -10, 104, 48, 116, 1.8], [-52, 132, -10, 124, 30, 132, 1.6], [-6, 150, -4, 158, -8, 165, 1.6],
-                [-90, 186, -100, 184, -107, 176, 1.8], [-90, 194, -100, 198, -108, 196, 1.8], [85, 186, 94, 184, 100, 176, 1.8], [85, 194, 95, 199, 102, 198, 1.8],
-                [-46, 250, -64, 262, -68, 288, 3], [18, 250, 40, 262, 46, 286, 3], [-24, 352, -10, 347, 6, 352, 1.8])} />
-            </g>
-            {/* Eyes */}
-            {[{ x: -61, w: 21 }, { x: 43, w: 23 }].map(({ x, w }, i) => (
-              <g transform={`translate(${x} 184)`}>
-                <path fill={i ? '#dccdbd' : '#f4e9d8'} d={`M${-w} 2C${-w * 0.5} -11 ${w * 0.5} -12 ${w} 1C${w * 0.5} 9 ${-w * 0.5} 10 ${-w} 2Z`} />
-                <circle cx={-3 + gaze} cy="-1.5" r="9" fill="#5a3f28" /><circle cx={-3 + gaze} cy="-1.5" r="5.4" fill="#120a08" /><circle cx={-6 + gaze} cy="-5" r="2.6" fill="#fff4dc" />
-                <path class="ink" d={`M${-w - 5} 4C${-w * 0.5} -13 ${w * 0.5} -14 ${w + 5} 2C${w * 0.5} -8 ${-w * 0.5} -7 ${-w - 5} 4Z`} />
-                <path class="ink" d={pen([-w + 1, -12, 0, -26, w, -12, 1.6], [-w + 4, 8, 0, 14, w - 3, 7, 1.4], [-w + 2, 18, 0, 28, w - 1, 16, 1.6])} />
-              </g>
-            ))}
-            {/* Brows: the far one is raised a little */}
-            <path class="ink" d="M-93 160C-82 146 -52 144 -31 156C-34 163 -38 164 -44 162C-60 156 -78 156 -93 160Z" />
-            <path class="ink" d={bow ? 'M14 150C30 134 62 132 81 148C70 145 40 143 22 157C16 158 13 155 14 150Z' : 'M14 152C30 138 62 137 81 153C70 149 40 147 22 160C16 161 13 157 14 152Z'} />
-            {/* Nose: long, with a slight bridge */}
-            <path class="skin-lit" d="M-19 172C-20 194 -23 214 -24 234C-20 240 -14 238 -13 232C-13 210 -13 192 -13 172Z" />
-            <path class="ink" d={pen([-38, 236, -48, 250, -31, 255, 2.4], [9, 234, 20, 250, 4, 255, 2.8], [-33, 255, -13, 268, 6, 255, 3], [-7, 178, 0, 206, 9, 232, 1.6])} />
-            <path class="ink" d="M-32 254C-29 249 -24 250 -22 255C-25 258 -29 258 -32 254ZM-4 255C-1 250 3 250 5 254C2 258 -2 258 -4 255Z" />
-            {/* Mouth: closed, one corner a little higher */}
-            <path fill="#a8604f" d="M-46 296C-34 293 -22 290 -13 292C-4 290 12 290 26 292C14 298 0 299 -13 299C-26 299 -38 299 -46 296Z" /><path fill="#c48370" d="M-38 299C-26 301 0 301 18 297C8 306 -4 308 -13 308C-24 308 -32 305 -38 299Z" />
-            <path class="ink" d={pen([-55, 291, -14, 307, 36, 285, 3.4], [-55, 286, -60, 293, -52, 300, 2], [35, 279, 43, 286, 37, 294, 2])} />
-            {/* Hair: black, a clean side parting, combed flat; silver only at the temples */}
-            <path class="hair line" d={hair} />
-            <g clip-path="url(#c-hair)">
-              <path class="shine" d="M-34 66C-20 38 30 22 78 40C48 34 6 42 -10 72C-20 74 -30 72 -34 66ZM22 80C36 62 66 56 92 74C72 66 50 70 38 80ZM-96 92C-94 66 -84 48 -68 38C-78 56 -84 74 -84 94Z" />
-              <path class="shine" d={pen([-44, 62, -22, 26, 40, 16, 2.4], [2, 78, 22, 52, 82, 52, 2.2], [-104, 130, -108, 100, -96, 74, 2.4], [112, 138, 112, 104, 96, 74, 2.4])} />
-              <path class="part" d={pen([-62, 88, -62, 48, -26, 12, 2.6])} />
-              <path class="silver" d={pen([-111, 190, -118, 160, -104, 132, 3], [-107, 188, -110, 164, -96, 134, 2.2], [-116, 176, -120, 150, -112, 122, 2], [113, 190, 119, 160, 106, 130, 3], [109, 184, 112, 160, 99, 130, 2], [118, 172, 122, 148, 113, 118, 2])} />
-            </g>
-          </g>
-
-          {bow ? (
-            <g>
-              <path class="cloth line" d={armOut} />
-              <g clip-path="url(#c-out)">
-                <path class="cloth-lit" d="M160 214C134 224 122 246 112 270C102 298 88 322 74 334C54 338 30 332 8 322L4 334C30 344 58 350 78 346C98 336 112 310 124 280C134 254 146 236 164 228Z" />
-                <path class="cloth-dark" d="M176 262C162 296 146 322 130 346C112 366 80 366 40 358L-4 346V390H100L180 320Z" />
-                <path class="ink" d={pen([76, 338, 96, 354, 120, 350, 4], [66, 344, 78, 364, 104, 368, 3], [106, 300, 120, 312, 142, 312, 4], [112, 288, 126, 298, 144, 296, 2.6], [40, 336, 44, 352, 36, 366, 2.4])} />
-                <path class="ink" d={hatch(6, [20, 350, 24, 356, 22, 366, 1.3], [60, 360, 64, 368, 60, 378, 1.3])} />
-              </g>
-              {/* The hand holds a book up by its lower edge: fingers behind, thumb in front */}
-              <path class="skin line" d="M-4 316C-22 312 -48 316 -66 312C-76 306 -88 300 -93 304C-97 309 -92 315 -86 318C-93 319 -96 326 -91 330C-94 335 -90 341 -84 341C-60 346 -36 354 -10 354Z" />
-              <use href="#z-book" transform="translate(-42 276) rotate(-5)" />
-              <path class="skin line" d="M-2 318C-10 306 -22 294 -33 286C-41 282 -46 289 -41 295C-34 304 -30 312 -28 322C-40 326 -58 326 -70 328C-76 332 -72 338 -66 339C-46 344 -28 354 -8 354Z" />
-              <path class="skin-dark" d="M-66 339C-46 344 -28 354 -8 354L-5 340C-24 342 -44 338 -68 334Z" />
-              <path class="ink" d={pen([-28, 322, -22, 330, -12, 332, 1.6], [-68, 333, -52, 334, -38, 332, 1])} />
-              <path class="linen line" d="M10 319L-5 314L-16 352L-3 359Z" /><path class="linen-dark" d="M4 338L-11 334L-16 352L-3 359Z" />
-            </g>
-          ) : (
-            <g>
-              <path class="cloth line" d={armDown} />
-              <g clip-path="url(#c-down)">
-                <path class="cloth-lit" d="M162 214C140 222 130 248 126 288C120 334 112 378 109 422C107 456 107 486 109 512H120C120 470 124 420 132 370C140 320 142 262 168 226Z" />
-                <path class="cloth-dark" d="M176 262C166 310 152 360 146 404C140 444 138 482 136 516H150L180 300Z" />
-                <path class="ink" d={pen([114, 372, 132, 386, 156, 380, 4], [116, 358, 132, 368, 150, 362, 2.6], [112, 392, 126, 402, 144, 400, 3], [130, 256, 146, 268, 166, 262, 3], [112, 488, 124, 494, 138, 490, 2])} />
-                <path class="ink" d={hatch(7, [140, 416, 146, 420, 156, 418, 1.3], [134, 466, 142, 470, 152, 468, 1.3])} />
-              </g>
-              {/* He carries the book flat against his side, his fingers round its lower edge */}
-              <use href="#z-book" transform="translate(133 573) rotate(94)" />
-              <path class="skin line" d="M111 522C103 538 101 554 105 572L107 604C108 612 117 612 118 604C119 613 129 613 129 604C130 611 139 610 139 602C141 607 148 605 148 598L149 566C156 574 164 570 160 561C155 548 150 536 145 525Z" />
-              <path class="skin-dark" d="M145 525C150 536 155 548 160 561C164 570 156 574 149 566L148 598C148 605 141 607 139 602L139 566C140 552 138 540 132 524Z" />
-              <path class="ink" d={pen([118, 604, 116, 586, 117, 568, 1.8], [129, 604, 128, 586, 128, 566, 1.8], [139, 602, 139, 584, 138, 566, 1.8], [149, 568, 148, 556, 144, 548, 1.8])} />
-              <path class="linen line" d="M108 509L148 512L147 527L109 524Z" /><path class="linen-dark" d="M134 511L148 512L147 527L133 526Z" />
-            </g>
-          )}
-        </g>
       </g>
-    );
-  })}
+      <path class="skin line" d="M111 500L110 522C103 538 101 554 105 572L107 604C108 612 117 612 118 604C119 613 129 613 129 604C130 611 139 610 139 602C141 607 148 605 148 598L149 566C156 574 164 570 160 561C155 548 150 536 145 525L146 502Z" />
+      <path class="skin-dark" d="M145 525C150 536 155 548 160 561C164 570 156 574 149 566L148 598C148 605 141 607 139 602L139 566C140 552 138 540 132 524Z" />
+      <path class="ink" d={pen([118, 604, 116, 586, 117, 568, 1.8], [129, 604, 128, 586, 128, 566, 1.8], [139, 602, 139, 584, 138, 566, 1.8], [149, 568, 148, 556, 144, 548, 1.8])} />
+      {/* Cuff, and a steel watch on the wrist */}
+      <path class="linen line" d="M106 495L151 498L150 511L107 508Z" /><path class="linen-dark" d="M136 497L151 498L150 511L135 510Z" />
+      <path class="steel watch" d="M108 515L148 517L147 529L107 527Z" /><path class="steel-dark" d="M137 517L147 517.5L146.500 528L136.500 527.500Z" />
+      <path class="links" d="M112 516V526M116 516V527M138 517V528M142 517V528" />
+      <circle class="steel watch" cx="127" cy="521.500" r="10.500" /><circle class="dial" cx="127" cy="521.500" r="7.300" />
+      <path class="steel watch" d="M137 520.500H140.500V524H137Z" /><path class="hands" d="M127 521.500V516.500M127 521.500L131 523.500" />
+    </g>
 </svg>
 </div>
