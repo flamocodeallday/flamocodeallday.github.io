@@ -27,6 +27,10 @@ For maths, code, tables and footnotes, see `src/content/blog/ai-ml/formatting-gu
 
 Drafts stay off the site, but in a public repo anyone can read the `.md` files.
 
+## Add a concert
+Put the source file and poster in `../music`, then run `npm run import-music`. It overwrites the concert files it made before.
+From SSO files it copies only the title, date, venue, orchestra, conductor, soloists and programme. The list is at the top of `scripts/import-music.mjs`.
+
 ## Where to change things
 | To change | Edit |
 |---|---|
@@ -34,6 +38,7 @@ Drafts stay off the site, but in a public repo anyone can read the `.md` files.
 | Menu names, blog topics and subtopics, all buttons and labels (English and Vietnamese) | `src/i18n.ts` |
 | Colours of drawings and topics | `src/styles/colours.css` |
 | Overall look | `src/styles/global.css` |
+| Look of Music | `src/styles/music.css` |
 | Drawings | `src/lib/motifs.ts` |
 | The logo in the footer | `src/logo.svg` |
 | The browser tab icon | `public/favicon.svg` |

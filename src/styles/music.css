@@ -1,0 +1,121 @@
+/* Music: a dark concert hall, in light and dark mode alike. Loaded only on Music pages.
+   Gold is for small labels and thin lines. Long text is ivory. */
+@import '@fontsource-variable/playfair-display/index.css';
+
+html[data-part='music'] {
+  color-scheme: dark;
+  --paper: #140c0d;
+  --ink: #f1e8d8;
+  --soft: #b9ab99;
+  --line: #3d2d25;
+  --wash: #241416;
+  --gold: #c9a45c;
+  --burgundy: #6d1a2b;
+  --accent: var(--gold);
+  --display: 'Playfair Display Variable', 'Source Serif 4 Variable', Georgia, serif;
+  --display-weight: 400;
+  --display-track: -0.01em;
+  --h-weight: 400;
+  --axis: 20rem; /* left column: poster, headings, composers */
+  --gutter: clamp(2.5rem, 5vw, 4.5rem);
+
+  :is(h1, h2, h3) { font-variant-numeric: lining-nums !important; } /* the `font` shorthand below would reset it */
+  .brand { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+  [data-plate='harmonics'] { --plate: #32101a; --mark: var(--gold); --mark2: var(--ink); }
+  .hall { max-width: 74rem; margin-inline: auto; padding-inline: var(--pad); }
+
+  /* Opening image */
+  .strings { display: block; width: 100%; height: clamp(13rem, 30vw, 25rem); --mark2: #b23a50; }
+  .strings path { stroke-width: 1px; vector-effect: non-scaling-stroke; }
+
+  /* List */
+  .topic-head { padding: 1rem 0 2.2rem; }
+  .topic-head h1 { font-size: clamp(3.8rem, 10vw, 8rem); line-height: 1; }
+  .filter { gap: 0 1.8rem; margin: 0; border-bottom: 1px solid var(--line); }
+  .filter button { border: 0; padding: 0.4rem 0; min-width: 2.75rem; text-align: left; color: var(--soft); touch-action: manipulation; }
+  .filter button:hover { color: var(--ink); }
+  .filter button[aria-pressed='true'] { background: none; color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; }
+  .season { display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
+  .season:not([hidden]) ~ .season { border-top: 1px solid var(--line); }
+  .season > h2 { font: 400 3.2rem/1 var(--display); padding-top: 2.6rem; color: var(--gold); }
+  /* The first entry still shown after filtering: the line above it is the filter's own */
+  .entries li:not(li:not([hidden]) ~ li) { border-top: 0; }
+  .entries a { grid-template-columns: 11rem minmax(0, 1fr); gap: 2.6rem; align-items: center; padding: 2.6rem 0; }
+  .entries :is(img, .plate) { order: -1; width: 100%; height: auto; }
+  .entries :is(h2, h3) { font-size: clamp(1.45rem, 3vw, 2.3rem); line-height: 1.2; }
+  .entries a:hover :is(h2, h3) { text-decoration-color: var(--gold); }
+  .notice { max-width: 40rem; margin: 3.5rem 0 0 auto; color: var(--soft); font: 400 1.05rem/1.6 var(--serif); }
+
+  /* Concert page: one axis runs from the poster's edge down through every section */
+  .concert { padding-top: clamp(1.5rem, 4vw, 3.5rem); }
+  .opening, .row, .work h3 { display: grid; grid-template-columns: var(--axis) minmax(0, 1fr); gap: 0 var(--gutter); }
+  .opening { align-items: end; }
+  .poster { display: block; width: 100%; }
+  .poster img { width: 100%; height: auto; }
+  .where a { color: var(--gold); text-decoration: none; padding-block: 0.4rem; }
+  .where a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .opening h1 { font: 400 clamp(2.4rem, 5.2vw, 4.4rem)/1.08 var(--display); letter-spacing: -0.015em; margin-bottom: 2rem; overflow-wrap: break-word; }
+  .facts dt { color: var(--gold); font-size: 0.92rem; line-height: 1.63; }
+  .row, .programme { margin-top: clamp(3.5rem, 7vw, 6rem); }
+  :is(.row, .programme) > h2 { font: 400 2rem/1.2 var(--display); }
+  .text { max-width: 40rem; min-width: 0; font: 400 1.15rem/1.62 var(--serif); }
+  .text > * + * { margin-top: 1rem; }
+  .text.facts { font: inherit; }
+  .text.facts > * { margin-top: 0; }
+  .text .empty { border: 0; padding: 0.3rem 0; font-family: var(--sans); font-size: 1rem; }
+
+  .programme > h2 { margin-bottom: 1.6rem; }
+  .work { border-top: 1px solid var(--line); padding: 2rem 0 2.4rem; }
+  .work > .text { margin: 0.9rem 0 0 calc(var(--axis) + var(--gutter)); }
+  .work > .text:empty { display: none; }
+  .work h3 { font: 400 1.65rem/1.3 var(--display); align-items: baseline; }
+  .composer { color: var(--gold); font-size: 1.25rem; }
+  .who, .movement { color: var(--soft); font: 400 1rem/1.5 var(--sans); }
+  .movement::first-letter { text-transform: uppercase; }
+  .who + .movement { margin-top: 0.2rem; }
+  .work ol { padding-left: 1.3em; color: var(--soft); }
+  .work ol li::marker { font-variant-numeric: lining-nums; }
+  .suites { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; }
+  .suites h4 { margin: 0 0 0.3rem; font: 600 1rem/1.5 var(--sans); }
+  .part { padding: 1.4rem 0; font: italic 400 1.2rem/1.4 var(--serif); color: var(--soft); }
+  /* The interval is a string at rest */
+  .interval { display: flex; align-items: center; gap: 1.5rem; padding: 1.2rem 0 1.8rem; color: var(--gold); font: 400 1.1rem/1.4 var(--serif); }
+  .interval::before, .interval::after { content: ''; flex: 1; height: 1px; background: var(--gold); }
+  .interval + .work { border-top: 0; padding-top: 0; }
+
+  summary { cursor: pointer; padding: 0.6rem 0; font: 500 1rem/1.5 var(--sans); touch-action: manipulation; }
+  summary::marker { color: var(--gold); }
+  summary:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.25em; }
+  details > :is(p, ul) { margin-top: 1rem; white-space: pre-line; overflow-wrap: break-word; }
+  details > ul { padding-left: 1.2em; white-space: normal; }
+  details[open] { padding-bottom: 1rem; }
+  .people > * { margin: 0; border-top: 1px solid var(--line); }
+  .people > :last-child { border-bottom: 1px solid var(--line); }
+  .people > p { padding: 0.6rem 0; font: 500 1rem/1.5 var(--sans); }
+
+  /* Post */
+  .post-head h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.08; }
+  .post-head .meta { margin-top: 1.4rem; }
+  .cover { height: auto; }
+  .prose blockquote { border-left: 1px solid var(--gold); }
+  .prose h2 { font-size: 1.7em; }
+
+  @media (max-width: 62rem) {
+    .season, .opening, .row, .work h3 { grid-template-columns: minmax(0, 1fr); }
+    .season > h2 { padding: 1.8rem 0 0; font-size: 2.6rem; }
+    .entries li:not(li:not([hidden]) ~ li) a { padding-top: 1.4rem; }
+    .poster { max-width: 18rem; margin-bottom: 2rem; height: auto; }
+    :is(.row, .programme) > h2 { margin-bottom: 1rem; }
+    .work > .text { margin-left: 0; }
+    .composer { font-size: 1.1rem; }
+    .notice { margin-left: 0; }
+  }
+  @media (max-width: 36rem) {
+    .filter { gap: 0 1.4rem; }
+    .entries a { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.2rem; padding: 1.5rem 0; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .facts dd + dt { margin-top: 0.8rem; }
+    .suites { grid-template-columns: minmax(0, 1fr); }
+    .work h3 { font-size: 1.4rem; }
+  }
+}

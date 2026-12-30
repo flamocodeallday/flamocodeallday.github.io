@@ -1,9 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Plate from './Plate.astro';
 import type { Entry } from '../lib/entries';
 import { LOCALE, fill, fmtDate, ui } from '../i18n';
-interface Props { entries: Entry[]; heading?: 'h2' | 'h3' }
-const { entries, heading: H = 'h2' } = Astro.props;
+interface Props { entries: Entry[]; heading?: 'h2' | 'h3'; plateH?: number }
+const { entries, heading: H = 'h2', plateH } = Astro.props;
 ---
 <ul class="entries">
   {entries.map((e) => (
@@ -19,7 +20,9 @@ const { entries, heading: H = 'h2' } = Astro.props;
             {e.mins && <span>{fill(ui.readTime, { n: e.mins })}</span>}
           </p>
         </div>
-        <Plate motif={e.motif} seed={e.seed} />
+        {e.image
+          ? <Image src={e.image} alt="" widths={[180, 360, 540]} sizes="(max-width: 36rem) 5.5rem, 11rem" />
+          : <Plate motif={e.motif} seed={e.seed} h={plateH} />}
       </a>
     </li>
   ))}

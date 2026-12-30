@@ -1,40 +1,105 @@
 ---
+import '../../../styles/music.css';
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Empty from '../../../components/Empty.astro';
+import Plate from '../../../components/Plate.astro';
+import Texts from '../../../components/Texts.astro';
 import { fill, fmtDate, ui } from '../../../i18n';
 import { getConcerts } from '../../../lib/entries';
 import { href } from '../../../lib/href';
 export const getStaticPaths = async () => (await getConcerts()).map((c) => ({ params: { concert: c.id }, props: { c } }));
-const { title, date, group, venue, orchestra, conductor, soloists, works, draft } = Astro.props.c.data;
+const { c } = Astro.props;
+const { title, date, group, venue, orchestra, conductor, soloists, works, draft } = c.data;
 const m = ui.music;
-const facts = [[m.facts.date, fmtDate(date)], [m.facts.venue, venue], [m.facts.orchestra, orchestra], [m.facts.conductor, conductor], [m.facts.soloists, soloists.join(', ')]];
-// SSO pages record the programme only, so they have no place for texts or a poster.
-const full = group !== 'sso';
+// Only VNSO gave permission for its poster and texts. Every other page records the programme alone.
+const vnso = c.data.group === 'vnso' ? c.data : undefined;
+const about = vnso && (await getEntry('orchestras', 'vnso'));
+const About = about && (await render(about)).Content;
+
+const facts = [
+  [m.facts.date, fmtDate(date)], [m.facts.time, vnso?.time], [m.facts.venue, venue], [m.facts.orchestra, orchestra],
+  [m.facts.conductor, conductor], [m.facts.soloists, vnso ? '' : soloists.join(', ')],
+  [m.facts.season, vnso?.season], [m.facts.partners, vnso?.partners], [m.facts.sponsor, vnso?.sponsor],
+].filter(([, v]) => v);
+const performers = vnso ? [conductor && `${conductor} (${m.facts.conductor.toLowerCase()})`, ...soloists].filter((p) => !!p) as string[] : [];
+const biography = (p: string) => vnso?.biographies.find((b) => p.startsWith(b.name.split(',')[0]))?.text;
+const credits = vnso ? [
+  [m.creditFor.poster, vnso.cover_source], [m.creditFor.programme, vnso.programme_source],
+  [m.creditFor.notes, vnso.programme_note_source], [m.creditFor.orchestra, vnso.orchestra_source],
+].filter(([, v]) => v) : [];
+
+// "Haydn: Symphony No. 44" stands as in a printed programme: the composer on the left, the work on the right.
+const programme = works.map((w) => {
+  if (w === 'interval' || 'part' in w) return w;
+  const at = w.title.indexOf(': ');
+  return { performer: undefined, piano_order: undefined, suites: undefined, background: undefined, programme_note: undefined, ...w,
+    composer: w.title.slice(0, at), name: w.title.slice(at + 2) };
+});
 ---
-<Base {title} description={`${title}, ${orchestra}, ${fmtDate(date)}`}>
-  <article class="column">
-    <header class="topic-head">
-      <p class="where"><a href={href('/music/')}><strong>{ui.menu.music}</strong></a><a href={href(`/music/?show=${group}`)}>{m.kinds[group]}</a></p>
-      <h1>{title}</h1>
-      {draft && <p class="meta"><span class="draft">{ui.draft}</span></p>}
+<Base {title} description={`${title}, ${orchestra}, ${fmtDate(date)}`} part="music">
+  <article class="hall concert">
+    <header class="opening">
+      {vnso
+        ? <a class="poster" href={vnso.poster.src}><Image src={vnso.poster} alt={fill(m.poster, { title })} widths={[360, 720, 1200]} sizes="(max-width: 62rem) 18rem, 20rem" loading="eager" fetchpriority="high" /></a>
+        : <Plate motif="harmonics" seed={c.id} w={400} h={560} class="poster" />}
+      <div>
+        <p class="where"><a href={href('/music/')}>{ui.menu.music}</a><a href={href(`/music/?show=${group}`)}>{m.kinds[group]}</a></p>
+        <h1>{title}</h1>
+        {draft && <p class="meta"><span class="draft">{ui.draft}</span></p>}
+        <dl class="facts">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+      </div>
     </header>
-    {full && <section class="section"><h2>{m.poster}</h2><Empty /></section>}
-    <dl class="facts section">{facts.filter(([, v]) => v).map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
-    {full && <section class="section"><h2>{m.introduction}</h2><Empty /></section>}
-    <section class="section">
+
+    {vnso?.introduction && (
+      <section class="row">
+        <h2>{m.introduction}</h2>
+        <div class="text">
+          {vnso.introduction.background && <Texts text={vnso.introduction.background} />}
+          {vnso.introduction.programme_note && <details><summary>{m.programmeNote}</summary><Texts text={vnso.introduction.programme_note} /></details>}
+        </div>
+      </section>
+    )}
+
+    <section class="programme">
       <h2>{m.programme}</h2>
-      {works.length ? (
-        <ul class="works">
-          {works.map((w) => w === 'interval' ? <li class="interval">{m.interval}</li> : (
-            <li>
-              <h3>{w.title}</h3>
-              {w.soloist && <p>{fill(m.soloist, { name: w.soloist })}</p>}
-              {w.movements.length > 0 && <ol>{w.movements.map((x) => <li>{x}</li>)}</ol>}
-            </li>
-          ))}
-        </ul>
-      ) : <Empty />}
+      {programme.length ? programme.map((w) => w === 'interval' ? <p class="interval"><span>{m.interval}</span></p>
+        : 'part' in w ? <p class="part">{w.part}</p> : (
+          <div class="work">
+            <h3><span class="composer">{w.composer}<span class="sr-only">: </span></span><span>{w.name}</span></h3>
+            <div class="text">
+              {w.soloist && <p class="who">{fill(m.soloist, { name: w.soloist })}</p>}
+              {w.performer && <p class="who">{w.piano_order ?? fill(m.performer, { name: w.performer })}</p>}
+              {w.movements.length === 1 && <p class="movement">{w.movements[0]}</p>}
+              {w.movements.length > 1 && <ol>{w.movements.map((x) => <li>{x}</li>)}</ol>}
+              {w.suites && <div class="suites">{w.suites.map((s) => <div><h4>{s.name}</h4><ol>{s.movements.map((x) => <li>{x}</li>)}</ol></div>)}</div>}
+              {w.background && <Texts text={w.background} />}
+              {w.programme_note && <details><summary>{m.programmeNote}</summary><Texts text={w.programme_note} /></details>}
+            </div>
+          </div>
+        )) : <Empty />}
     </section>
-    {full && [m.performers, m.orchestra, m.credits].map((h) => <section class="section"><h2>{h}</h2><Empty /></section>)}
+
+    {vnso && about && About && (
+      <>
+        <section class="row">
+          <h2>{m.performers}</h2>
+          <div class="text people">
+            {performers.map((p) => biography(p)
+              ? <details><summary>{p}</summary><Texts text={biography(p)!} /></details>
+              : <p>{p}</p>)}
+          </div>
+        </section>
+        <section class="row">
+          <h2>{m.orchestra}</h2>
+          <div class="text people"><details><summary>{about.data.name}</summary><About /></details></div>
+        </section>
+        <section class="row">
+          <h2>{m.credits}</h2>
+          <dl class="text facts">{credits.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+        </section>
+      </>
+    )}
   </article>
 </Base>

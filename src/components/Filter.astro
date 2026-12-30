@@ -1,6 +1,7 @@
 ---
 // A row of filter buttons. Put it inside an element with data-filterable, together with
-// EntryList and one <div data-none hidden>. `name` is the key in Entry.keys and in the address.
+// EntryList and one <div data-none hidden>. An element with data-when={"show":["","vnso"]} (JSON) appears only for those choices.
+// `name` is the key in Entry.keys and in the address.
 import { ui } from '../i18n';
 interface Props { name: string; label: string; options: { id: string; name: string }[] }
 const { name, label, options } = Astro.props;
@@ -32,6 +33,8 @@ const { name, label, options } = Astro.props;
         li.hidden = Object.entries(wanted).some(([k, v]) => !keys[k]?.includes(v));
       }
       for (const s of root.querySelectorAll<HTMLElement>('[data-group]')) s.hidden = !s.querySelector('[data-keys]:not([hidden])');
+      for (const el of root.querySelectorAll<HTMLElement>('[data-when]'))
+        el.hidden = Object.entries<string[]>(JSON.parse(el.dataset.when!)).some(([k, v]) => !v.includes(wanted[k] ?? ''));
       if (none) none.hidden = items.some((li) => !li.hidden);
     };
 

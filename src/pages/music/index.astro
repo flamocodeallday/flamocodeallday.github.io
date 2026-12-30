@@ -1,8 +1,10 @@
 ---
+import '../../styles/music.css';
 import Base from '../../layouts/Base.astro';
 import Empty from '../../components/Empty.astro';
 import EntryList from '../../components/EntryList.astro';
 import Filter from '../../components/Filter.astro';
+import Strings from '../../components/Strings.astro';
 import { ui } from '../../i18n';
 import { byDate, concertEntry, getConcerts, getMusicPosts, musicPostEntry } from '../../lib/entries';
 const entries = [...(await getConcerts()).map(concertEntry), ...(await getMusicPosts()).map(musicPostEntry)].sort(byDate);
@@ -12,17 +14,19 @@ const kinds = Object.entries(ui.music.kinds)
   .filter(([id]) => id !== 'others' || entries.some((e) => e.keys.show.includes(id)))
   .map(([id, name]) => ({ id, name }));
 ---
-<Base title={ui.menu.music} description={ui.music.description}>
-  <div class="column" data-filterable>
+<Base title={ui.menu.music} description={ui.music.description} part="music">
+  <Strings />
+  <div class="hall" data-filterable>
     <header class="topic-head"><h1>{ui.menu.music}</h1></header>
     <Filter name="show" label={ui.music.kindLabel} options={kinds} />
     {years.length > 1 && <Filter name="year" label={ui.music.yearLabel} options={years.map((y) => ({ id: y, name: y }))} />}
     {years.map((y) => (
-      <section class="section" data-group>
+      <section class="season" data-group>
         <h2>{y}</h2>
-        <EntryList entries={entries.filter((e) => e.keys.year[0] === y)} heading="h3" />
+        <EntryList entries={entries.filter((e) => e.keys.year[0] === y)} heading="h3" plateH={560} />
       </section>
     ))}
     <div data-none hidden={entries.length > 0}><Empty /></div>
+    <p class="notice" data-when={JSON.stringify({ show: ['', 'vnso'] })}>{ui.music.notice}</p>
   </div>
 </Base>

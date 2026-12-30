@@ -2,17 +2,18 @@
 // A post page, shared by Blog and Music. The slot "after" holds related posts.
 import 'katex/dist/katex.min.css';
 import { render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from './Base.astro';
 import Plate from '../components/Plate.astro';
 import { LOCALE, fill, fmtDate, ui } from '../i18n';
 import type { BlogPost, Entry, MusicPost } from '../lib/entries';
-interface Props { post: BlogPost | MusicPost; entry: Entry; up: string; topic?: string }
-const { post, entry: e, up, topic } = Astro.props;
+interface Props { post: BlogPost | MusicPost; entry: Entry; up: string; topic?: string; part?: 'music' }
+const { post, entry: e, up, topic, part } = Astro.props;
 const { Content, headings } = await render(post);
 const { updated, lang, description } = post.data;
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 ---
-<Base title={e.title} {description} {lang} {topic} type="article">
+<Base title={e.title} {description} {lang} {topic} {part} type="article">
   <article>
     <header class="post-head">
       <p class="where" lang={LOCALE}><a href={up}><strong>{e.main}</strong></a>{e.subs.map((s) => <span>{s}</span>)}</p>
@@ -25,7 +26,9 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label')
         {updated && <span>{fill(ui.updated, { date: fmtDate(updated) })}</span>}
       </p>
     </header>
-    <Plate motif={e.motif} seed={e.seed} w={1200} h={480} class="cover" />
+    {e.image
+      ? <Image src={e.image} alt="" widths={[480, 960, 1400]} sizes="(max-width: 66rem) 100vw, 62rem" class="cover" loading="eager" fetchpriority="high" />
+      : <Plate motif={e.motif} seed={e.seed} w={1200} h={480} class="cover" />}
     <div class="body">
       {toc.length > 2 && (
         <nav class="toc" aria-label={ui.contents} lang={LOCALE}>

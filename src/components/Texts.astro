@@ -1,0 +1,8 @@
+---
+// Plain text from a content file: a blank line starts a paragraph, lines with "- " form a list.
+interface Props { text: string }
+const blocks = Astro.props.text.split(/\n\s*\n/);
+---
+{blocks.map((b) => b.startsWith('- ')
+  ? <ul>{b.split('\n').map((l) => <li>{l.replace(/^- /, '')}</li>)}</ul>
+  : <p>{b}</p>)}

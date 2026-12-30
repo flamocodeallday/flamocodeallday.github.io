@@ -1,8 +1,9 @@
 ---
+import '../../styles/music.css';
 import Post from '../../layouts/Post.astro';
 import { getMusicPosts, musicPostEntry } from '../../lib/entries';
 import { href } from '../../lib/href';
 export const getStaticPaths = async () => (await getMusicPosts()).map((p) => ({ params: { post: p.id }, props: { p } }));
 const { p } = Astro.props;
 ---
-<Post post={p} entry={musicPostEntry(p)} up={href('/music/?show=blog')} />
+<Post post={p} entry={musicPostEntry(p)} up={href('/music/?show=blog')} part="music" />

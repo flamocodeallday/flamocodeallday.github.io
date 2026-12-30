@@ -18,23 +18,54 @@ const blog = defineCollection({
   loader: md('blog'),
   schema: z.strictObject({ ...post, subtopics: z.array(z.string()).min(1) }),
 });
-const musicPosts = defineCollection({ loader: md('music/posts'), schema: z.strictObject(post) });
+const musicPosts = defineCollection({
+  loader: md('music/posts'),
+  schema: ({ image }) => z.strictObject({ ...post, cover: image().optional() }),
+});
+
+/** What every concert page records. SSO has not given permission for more, so its files are refused if they hold more. */
+const work = { title: z.string(), soloist: z.string().optional(), movements: z.array(z.string()).default([]) };
+const concert = {
+  title: z.string(),
+  date: z.coerce.date(),
+  venue: z.string(),
+  orchestra: z.string(),
+  conductor: z.string().optional(),
+  soloists: z.array(z.string()).default([]),
+  draft: z.boolean().default(false),
+};
+// Works stand in programme order. Write `- interval` where the interval falls, and `- part: Part 1` for a heading.
+const programme = <T extends z.ZodRawShape>(shape: T) =>
+  z.array(z.union([z.literal('interval'), z.strictObject({ part: z.string() }), z.strictObject(shape)])).default([]);
+const note = { background: z.string().optional(), programme_note: z.string().optional() };
+
 const concerts = defineCollection({
   loader: md('music/concerts'),
-  schema: z.strictObject({
-    title: z.string(),
-    date: z.coerce.date(),
-    group: z.enum(['vnso', 'sso', 'others']),
-    venue: z.string(),
-    orchestra: z.string(),
-    conductor: z.string().optional(),
-    soloists: z.array(z.string()).default([]),
-    // In programme order. Write `- interval` where the interval falls.
-    works: z.array(z.union([
-      z.literal('interval'),
-      z.strictObject({ title: z.string(), soloist: z.string().optional(), movements: z.array(z.string()).default([]) }),
-    ])).default([]),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) => z.discriminatedUnion('group', [
+    z.strictObject({ ...concert, group: z.enum(['sso', 'others']), works: programme(work) }),
+    z.strictObject({
+      ...concert,
+      group: z.literal('vnso'),
+      time: z.string().optional(),
+      season: z.string().optional(),
+      partners: z.string().optional(),
+      sponsor: z.string().optional(),
+      poster: image(),
+      introduction: z.strictObject(note).optional(),
+      works: programme({
+        ...work, ...note,
+        performer: z.string().optional(),
+        piano_order: z.string().optional(),
+        suites: z.array(z.strictObject({ name: z.string(), movements: z.array(z.string()) })).optional(),
+      }),
+      biographies: z.array(z.strictObject({ name: z.string(), text: z.string() })).default([]),
+      cover_source: z.string(),
+      programme_source: z.string().optional(),
+      programme_note_source: z.string().optional(),
+      orchestra_source: z.string(),
+    }),
+  ]),
 });
-export const collections = { blog, musicPosts, concerts };
+/** Text about an orchestra. The file name is the concert group. */
+const orchestras = defineCollection({ loader: md('music/orchestras'), schema: z.strictObject({ name: z.string() }) });
+export const collections = { blog, musicPosts, concerts, orchestras };

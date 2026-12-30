@@ -1,3 +1,4 @@
+import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { TOPICS, topicOf } from '../site';
 import { ui } from '../i18n';
@@ -12,6 +13,7 @@ export type Concert = CollectionEntry<'concerts'>;
 export interface Entry {
   href: string; title: string; description?: string; date: Date; draft: boolean; lang?: string;
   main: string; subs: string[]; mins?: number; motif: MotifId; seed: string;
+  image?: ImageMetadata; // shown in place of the drawing
   keys: Record<string, string[]>; // what the filters match on
 }
 
@@ -43,10 +45,10 @@ export const blogEntry = (p: BlogPost): Entry => ({
 });
 export const musicPostEntry = (p: MusicPost): Entry => ({
   ...p.data, href: href(`/music/${p.id}/`), main: ui.music.kinds.blog, subs: [], mins: readMins(p),
-  motif: 'harmonics', seed: p.id, keys: { show: ['blog'], year: [String(p.data.date.getUTCFullYear())] },
+  motif: 'harmonics', seed: p.id, image: p.data.cover, keys: { show: ['blog'], year: [String(p.data.date.getUTCFullYear())] },
 });
 export const concertEntry = (c: Concert): Entry => ({
-  ...c.data, href: href(`/music/concerts/${c.id}/`), main: c.data.orchestra, subs: [],
-  motif: 'harmonics', seed: c.id, keys: { show: [c.data.group], year: [String(c.data.date.getUTCFullYear())] },
+  ...c.data, href: href(`/music/concerts/${c.id}/`), main: c.data.group === 'others' ? c.data.orchestra : ui.music.kinds[c.data.group], subs: [],
+  motif: 'harmonics', seed: c.id, image: c.data.group === 'vnso' ? c.data.poster : undefined, keys: { show: [c.data.group], year: [String(c.data.date.getUTCFullYear())] },
 });
 export const byDate = (a: Entry, b: Entry) => +b.date - +a.date;
