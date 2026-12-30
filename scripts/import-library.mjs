@@ -37,15 +37,6 @@ const EXCERPT = {
   anthem: ['In all that was left of humanity', 'the woman of his choice.'],
 };
 
-// Main colour of each cover, a little darker, as cloth or leather would be. A new book gets its cover's dominant colour.
-const SPINE = {
-  'my-sweet-orange-tree': '#a9501f', 'my-annihilation': '#1d1a1a', 'the-stranger': '#e8e3d8', 'the-alchemist': '#b93218',
-  'the-sweetness-at-the-bottom-of-the-pie': '#507527', 'sense-and-sensibility': '#22343c', 'kane-and-abel': '#41596b',
-  'the-first-time': '#8b5f35', 'the-fountainhead': '#28398c', '7-years-later': '#17707c', 'white-bim-black-ear': '#2f6c99',
-  'the-miser': '#5a5350', 'white-nights': '#cdb78f', anthem: '#50331f',
-};
-const hex = ({ r, g, b }) => `#${[r, g, b].map((n) => n.toString(16).padStart(2, '0')).join('')}`;
-
 function summary(slug, text) {
   if (WHOLE.includes(slug)) return text;
   if (!EXCERPT[slug]) throw new Error(`${slug}: add it to WHOLE or EXCERPT in scripts/import-library.mjs`);
@@ -75,7 +66,7 @@ for (const [i, block] of books.entries()) {
     title, author: at.author, order: i + 1, year: Number(at.read), languages: at['read in'].split(', '),
     shelf: { 'super star': 'heavy', star: 'stars' }[star],
     tags: Object.keys(TAGS).filter((t) => TAGS[t].some((g) => genres.includes(g))),
-    cover: `../covers/${slug}.webp`, spine: SPINE[slug] ?? hex((await image.stats()).dominant),
+    cover: `../covers/${slug}.webp`,
     summary: summary(slug, at.summary), source: at.summary_source?.match(/\((.+)\)$/)?.[1], thoughts: at.thoughts,
   };
   const yaml = Object.entries(data).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => `${k}: ${JSON.stringify(v)}\n`).join('');

@@ -22,7 +22,7 @@ const kinds = Object.entries(ui.music.kinds)
     {years.length > 1 && <Filter name="year" label={ui.music.yearLabel} options={years.map((y) => ({ id: y, name: y }))} />}
     {years.map((y) => (
       <section class="season" data-group>
-        <h2>{y}</h2>
+        <h2 class="year">{y}</h2>
         <EntryList entries={entries.filter((e) => e.keys.year[0] === y)} heading="h3" plateH={560} />
       </section>
     ))}

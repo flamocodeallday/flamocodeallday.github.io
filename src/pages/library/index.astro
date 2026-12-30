@@ -3,6 +3,7 @@ import '../../styles/library.css';
 import { Image } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Filter from '../../components/Filter.astro';
 import Zeph from '../../components/Zeph.astro';
 import lines from '../../content/library/zeph.json';
 import { SITE } from '../../site';
@@ -15,7 +16,11 @@ type Book = CollectionEntry<'books'>;
 const books = (await getCollection('books')).sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order);
 const years = [...new Set(books.map((b) => String(b.data.year)))];
 const tags = Object.entries(l.tags).filter(([id]) => books.some((b) => b.data.tags.includes(id)));
-const shelf = (id: string) => books.filter((b) => id === 'all' || b.data.shelf === id);
+const shelves = [
+  { id: 'heavy', on: 'heavy_hitters', tiers: [books.filter((b) => b.data.shelf === 'heavy')] },
+  { id: 'stars', on: 'stars', tiers: [books.filter((b) => b.data.shelf === 'stars')] },
+  { id: 'all', on: 'all', tiers: years.map((y) => books.filter((b) => String(b.data.year) === y)) },
+] as const;
 
 /* Zeph's lines. An id ending in _1, _2… is one step of a longer speech.
    The part before it says when he speaks: greeting, year_2026, a shelf, or a book. */
@@ -28,69 +33,55 @@ const speech = Object.entries(lines).map(([id, raw]) => {
   return { on: id.replace(/_\d$/, ''), html };
 });
 const speaks = (on: string) => speech.some((s) => s.on === on);
-
-/** Lettering in ivory or dark brown, whichever reads better on the spine. */
-const light = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.24;
-};
-const look = (b: Book) => `--cloth:${b.data.spine};--lettering:${light(b.data.spine) ? '#24140d' : '#fbeed2'};--tall:${84 + ((b.data.order * 7) % 17)}%`;
 const attrs = (b: Book) => ({ 'data-book': b.id, 'data-year': b.data.year, 'data-tags': b.data.tags.join(' ') });
 ---
 <Base title={l.title} description={l.description} part="library">
   <script is:inline>document.documentElement.classList.add('js');</script>
-  <div class="library">
-    <div class="case">
-      <header class="cornice"><h1>{l.title}</h1></header>
-      <div class="drawers" role="group" aria-label={l.filtersLabel}>
-        {[{ name: 'year', label: l.yearLabel, options: years.map((y) => [y, y]) }, { name: 'tag', label: l.tagLabel, options: tags }].map((f) => (
-          <div class="drawer" role="group" aria-labelledby={`by-${f.name}`} data-filter={f.name}>
-            <span id={`by-${f.name}`}>{f.label}</span>
-            {[['', ui.all], ...f.options].map(([id, name]) => (
-              <button type="button" data-value={id} aria-pressed={id === '' ? 'true' : 'false'}>{name}</button>
-            ))}
-          </div>
-        ))}
+  <div class="hall library">
+    <div class="books">
+      <header class="topic-head"><h1>{l.title}</h1></header>
+      <div role="group" aria-label={l.filtersLabel}>
+        <Filter name="year" label={l.yearLabel} options={years.map((y) => ({ id: y, name: y }))} />
+        <Filter name="tag" label={l.tagLabel} options={tags.map(([id, name]) => ({ id, name }))} />
       </div>
-      {[['heavy', 'stars'], ['all']].map((tier) => (
-        <div class="tier">
-          {tier.map((id) => {
-            const name = l.shelves[id as keyof typeof l.shelves], on = id === 'heavy' ? 'heavy_hitters' : id;
-            return (
-              <section class="shelf" id={id} aria-labelledby={`${id}-name`}>
-                <h2 id={`${id}-name`}>{speaks(on) ? <button type="button" data-say={on}>{name}</button> : <span>{name}</span>}</h2>
-                <ul class={id === 'heavy' ? 'fronts' : 'spines'}>
-                  {shelf(id).map((b) => (
-                    <li {...attrs(b)}>
-                      {/* The hash is for browsers without scripts; with them the address is ?book=… */}
-                      <a href={`?book=${b.id}#${b.id}`} style={look(b)}>
-                        {id === 'heavy'
-                          ? <Image src={b.data.cover} alt={`${b.data.title}, ${b.data.author}`} width={280} loading="eager" />
-                          : <><span class="name">{b.data.title}</span><span class="by">{b.data.author}</span></>}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
+      {shelves.map(({ id, on, tiers }) => (
+        <section class="shelf" id={id} aria-labelledby={`${id}-name`}>
+          {tiers.length > 1 && <h2 id={`${id}-name`}>{l.shelves[id]}</h2>}
+          {/* A tier is one row of the page: a heading on the left, covers on the right. A chosen book opens under its tier. */}
+          {tiers.map((tier) => (
+            <div class="tier season">
+              {tiers.length > 1
+                ? <h3 class="year">{tier[0].data.year}</h3>
+                : <h2 id={`${id}-name`}>{speaks(on) ? <button type="button" data-say={on}>{l.shelves[id]}</button> : l.shelves[id]}</h2>}
+              <ul class="covers">
+                {tier.map((b) => (
+                  <li {...attrs(b)}>
+                    {/* The hash is for browsers without scripts; with them the address is ?book=… */}
+                    <a href={`?book=${b.id}#${b.id}`}>
+                      <Image src={b.data.cover} alt="" width={Math.min(320, b.data.cover.width)} loading={id === 'heavy' ? 'eager' : 'lazy'} />
+                      <span class="name">{b.data.title}</span>
+                      <span class="by">{b.data.author}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
       ))}
       <section class="desk" aria-label={l.booksLabel}>
         {books.map(({ id, data: b }) => (
           <article id={id}>
-            <div class="page">
-              <Image src={b.cover} alt={fill(l.cover, { title: b.title })} width={Math.min(320, b.cover.width)} />
-              <div>
-                <h2 tabindex="-1">{b.title}</h2>
-                <p class="author">{b.author}</p>
-                <dl>
-                  <dt>{l.facts.year}</dt><dd>{b.year}</dd>
-                  <dt>{l.facts.languages}</dt><dd>{b.languages.map((x) => l.languages[x] ?? x).join(', ')}</dd>
-                </dl>
-              </div>
+            <Image src={b.cover} alt={fill(l.cover, { title: b.title })} width={Math.min(320, b.cover.width)} />
+            <div class="head">
+              <h2 tabindex="-1">{b.title}</h2>
+              <p class="author">{b.author}</p>
+              <dl class="facts">
+                <dt>{l.facts.year}</dt><dd>{b.year}</dd>
+                <dt>{l.facts.languages}</dt><dd>{b.languages.map((x) => l.languages[x] ?? x).join(', ')}</dd>
+              </dl>
             </div>
-            <div class="page">
+            <div class="text">
               <h3>{l.summary}</h3>
               <p>{b.summary}</p>
               {b.source && <p class="credit"><a href={b.source}>{l.credit}</a></p>}
@@ -101,7 +92,6 @@ const attrs = (b: Book) => ({ 'data-book': b.id, 'data-year': b.data.year, 'data
         ))}
         <button class="close" type="button" aria-label={l.close}><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.6" /></svg></button>
       </section>
-      <div class="plinth"></div>
     </div>
 
     <aside class="zeph" aria-labelledby="zeph">

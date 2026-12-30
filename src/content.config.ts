@@ -81,7 +81,6 @@ const books = defineCollection({
     shelf: z.enum(['heavy', 'stars']).optional(),
     tags: z.array(z.enum(Object.keys(ui.library.tags) as [string, ...string[]])).min(1),
     cover: image(),
-    spine: z.string().regex(/^#[0-9a-f]{6}$/),
     summary: z.string(),
     source: z.url().optional(), // the Goodreads page the summary comes from
     thoughts: z.string().optional(),

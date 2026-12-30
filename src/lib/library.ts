@@ -3,7 +3,7 @@
 const $ = <T extends HTMLElement>(sel: string, from: ParentNode = document) => from.querySelector<T>(sel)!;
 const $$ = <T extends HTMLElement>(sel: string, from: ParentNode = document) => [...from.querySelectorAll<T>(sel)];
 
-const zeph = $('.zeph'), counter = $('.counter'), desk = $('.desk'), plinth = $('.plinth');
+const zeph = $('.zeph'), counter = $('.counter'), desk = $('.desk'), home = desk.parentElement!;
 const books = $$('.shelf li'), tiers = $$('.tier'), speech = $$('.speech p'), steps = $('.steps'), call = $('.call');
 const phone = matchMedia('(max-width: 62rem)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,7 +44,7 @@ function show() {
   }
   for (const box of [...$$('.shelf'), ...tiers]) box.hidden = !$$('li', box).some((li) => !li.hidden);
 
-  // The book opens under the shelf it was taken from, or on a phone in Zeph's card.
+  // The book opens under the row it was taken from, or on a phone in Zeph's card.
   desk.hidden = !book;
   for (const a of $$('article', desk)) a.hidden = a.id !== book;
   if (book) {
@@ -52,7 +52,7 @@ function show() {
     const tier = opener!.closest('.tier')!;
     if (phone.matches) { if (desk.parentElement !== counter) counter.append(desk); }
     else if (desk.previousElementSibling !== tier) tier.after(desk);
-  } else if (desk.parentElement === counter) plinth.before(desk);
+  } else if (desk.parentElement === counter) home.append(desk);
 
   const said = lines(book ? book.replaceAll('-', '_') : topic);
   step = Math.min(step, Math.max(0, said.length - 1));

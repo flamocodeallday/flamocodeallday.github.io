@@ -1,0 +1,41 @@
+/* The dark hall that Music and the Library share, in light and dark mode alike: colours, title, filters, years.
+   Gold is for small labels and thin lines. Long text is ivory. */
+@import '@fontsource-variable/playfair-display/index.css';
+
+html:is([data-part='music'], [data-part='library']) {
+  color-scheme: dark;
+  --paper: #140c0d;
+  --ink: #f1e8d8;
+  --soft: #b9ab99;
+  --line: #3d2d25;
+  --wash: #241416;
+  --gold: #c9a45c;
+  --burgundy: #6d1a2b;
+  --accent: var(--gold);
+  --display: 'Playfair Display Variable', 'Source Serif 4 Variable', Georgia, serif;
+  --display-weight: 400;
+  --display-track: -0.01em;
+  --h-weight: 400;
+
+  :is(h1, h2, h3) { font-variant-numeric: lining-nums !important; } /* the `font` shorthand below would reset it */
+  .brand { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+  .hall { max-width: 74rem; margin-inline: auto; padding-inline: var(--pad); }
+
+  .topic-head { padding: 1rem 0 2.2rem; }
+  .topic-head h1 { font-size: clamp(3.8rem, 10vw, 8rem); line-height: 1; }
+  .filter { gap: 0 1.8rem; margin: 0; border-bottom: 1px solid var(--line); }
+  .filter button { border: 0; padding: 0.4rem 0; min-width: 2.75rem; text-align: left; color: var(--soft); touch-action: manipulation; }
+  .filter button:hover { color: var(--ink); }
+  .filter button[aria-pressed='true'] { background: none; color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; }
+  .season { display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
+  .season:not([hidden]) ~ .season { border-top: 1px solid var(--line); }
+  .season > .year { font: 400 3.2rem/1 var(--display); padding-top: 2.6rem; color: var(--gold); }
+
+  @media (max-width: 62rem) {
+    .season { grid-template-columns: minmax(0, 1fr); }
+    .season > .year { padding: 1.8rem 0 0; font-size: 2.6rem; }
+  }
+  @media (max-width: 36rem) {
+    .filter { gap: 0 1.4rem; }
+  }
+}

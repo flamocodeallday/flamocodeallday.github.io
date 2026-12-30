@@ -1,43 +1,17 @@
-/* Music: a dark concert hall, in light and dark mode alike. Loaded only on Music pages.
-   Gold is for small labels and thin lines. Long text is ivory. */
-@import '@fontsource-variable/playfair-display/index.css';
+/* Music: concerts and posts. Loaded only on Music pages. Colours, title, filters and years are in hall.css. */
+@import './hall.css';
 
 html[data-part='music'] {
-  color-scheme: dark;
-  --paper: #140c0d;
-  --ink: #f1e8d8;
-  --soft: #b9ab99;
-  --line: #3d2d25;
-  --wash: #241416;
-  --gold: #c9a45c;
-  --burgundy: #6d1a2b;
-  --accent: var(--gold);
-  --display: 'Playfair Display Variable', 'Source Serif 4 Variable', Georgia, serif;
-  --display-weight: 400;
-  --display-track: -0.01em;
-  --h-weight: 400;
   --axis: 20rem; /* left column: poster, headings, composers */
   --gutter: clamp(2.5rem, 5vw, 4.5rem);
 
-  :is(h1, h2, h3) { font-variant-numeric: lining-nums !important; } /* the `font` shorthand below would reset it */
-  .brand { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
   [data-plate='harmonics'] { --plate: #32101a; --mark: var(--gold); --mark2: var(--ink); }
-  .hall { max-width: 74rem; margin-inline: auto; padding-inline: var(--pad); }
 
   /* Opening image */
   .strings { display: block; width: 100%; height: clamp(13rem, 30vw, 25rem); --mark2: #b23a50; }
   .strings path { stroke-width: 1px; vector-effect: non-scaling-stroke; }
 
   /* List */
-  .topic-head { padding: 1rem 0 2.2rem; }
-  .topic-head h1 { font-size: clamp(3.8rem, 10vw, 8rem); line-height: 1; }
-  .filter { gap: 0 1.8rem; margin: 0; border-bottom: 1px solid var(--line); }
-  .filter button { border: 0; padding: 0.4rem 0; min-width: 2.75rem; text-align: left; color: var(--soft); touch-action: manipulation; }
-  .filter button:hover { color: var(--ink); }
-  .filter button[aria-pressed='true'] { background: none; color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; }
-  .season { display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
-  .season:not([hidden]) ~ .season { border-top: 1px solid var(--line); }
-  .season > h2 { font: 400 3.2rem/1 var(--display); padding-top: 2.6rem; color: var(--gold); }
   /* The first entry still shown after filtering: the line above it is the filter's own */
   .entries li:not(li:not([hidden]) ~ li) { border-top: 0; }
   .entries a { grid-template-columns: 11rem minmax(0, 1fr); gap: 2.6rem; align-items: center; padding: 2.6rem 0; }
@@ -101,8 +75,7 @@ html[data-part='music'] {
   .prose h2 { font-size: 1.7em; }
 
   @media (max-width: 62rem) {
-    .season, .opening, .row, .work h3 { grid-template-columns: minmax(0, 1fr); }
-    .season > h2 { padding: 1.8rem 0 0; font-size: 2.6rem; }
+    .opening, .row, .work h3 { grid-template-columns: minmax(0, 1fr); }
     .entries li:not(li:not([hidden]) ~ li) a { padding-top: 1.4rem; }
     .poster { max-width: 18rem; margin-bottom: 2rem; height: auto; }
     :is(.row, .programme) > h2 { margin-bottom: 1rem; }
@@ -111,7 +84,6 @@ html[data-part='music'] {
     .notice { margin-left: 0; }
   }
   @media (max-width: 36rem) {
-    .filter { gap: 0 1.4rem; }
     .entries a { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.2rem; padding: 1.5rem 0; }
     .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .facts dd + dt { margin-top: 0.8rem; }

@@ -42,6 +42,7 @@ It overwrites the book files it made before, and copies Zeph's lines from `../do
 | Menu names, blog topics and subtopics, all buttons and labels (English and Vietnamese) | `src/i18n.ts` |
 | Colours of drawings and topics | `src/styles/colours.css` |
 | Overall look | `src/styles/global.css` |
+| What Music and the Library share: colours, title, filters, years | `src/styles/hall.css` |
 | Look of Music | `src/styles/music.css` |
 | Look of the Library | `src/styles/library.css` |
 | Zeph's drawing | `src/components/Zeph.astro` |
