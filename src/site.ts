@@ -6,7 +6,11 @@ export const SITE = {
   description: ui.description,
   year: 2026, // in the footer: © 2026 Brian
   // Links left empty are not shown.
-  links: { GitHub: '', LinkedIn: '', Email: '' } as Record<string, string>,
+  links: {
+    Email: 'mailto:phamminhhh265006@gmail.com',
+    LinkedIn: 'https://www.linkedin.com/in/quang-minh-pham-39a200264/',
+    GitHub: 'https://github.com/flamocodeallday',
+  } as Record<string, string>,
 };
 
 export const MENU = [
