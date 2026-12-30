@@ -39,6 +39,8 @@ It overwrites the book files it made before, and copies Zeph's lines from `../do
 | To change | Edit |
 |---|---|
 | Your name, and GitHub, LinkedIn and email links | `src/site.ts` |
+| The icons of those links | `src/components/ContactLinks.astro` |
+| The title and introduction on the front page | `src/i18n.ts`, under `about` |
 | Menu names, blog topics and subtopics, all buttons and labels (English and Vietnamese) | `src/i18n.ts` |
 | Colours of drawings and topics | `src/styles/colours.css` |
 | Overall look | `src/styles/global.css` |

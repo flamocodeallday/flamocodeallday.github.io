@@ -5,6 +5,7 @@ import '@fontsource-variable/hanken-grotesk/index.css';
 import '@fontsource-variable/jetbrains-mono/index.css';
 import '../styles/global.css';
 import '../styles/colours.css';
+import ContactLinks from '../components/ContactLinks.astro';
 import Mark from '../components/Mark.astro';
 import { MENU, SITE } from '../site';
 import { LOCALE, ui } from '../i18n';
@@ -28,7 +29,6 @@ const isHere = (path: string) => (path === '/' ? here === href('/') : here.start
     {part && <meta name="theme-color" content="#140c0d" />}
     <link rel="canonical" href={new URL(here, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
-    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={href('/rss.xml')} />
     <script is:inline>
       try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
     </script>
@@ -51,8 +51,7 @@ const isHere = (path: string) => (path === '/' ? here === href('/') : here.start
     <footer class="site" lang={LOCALE}>
       <Mark />
       <span>© {SITE.year} {SITE.name}</span>
-      {Object.entries(SITE.links).filter(([, u]) => u).map(([k, u]) => <a href={u} rel="me">{k}</a>)}
-      <a href={href('/rss.xml')}>RSS</a>
+      <ContactLinks />
     </footer>
     <script is:inline>
       document.getElementById('theme')?.addEventListener('click', () => {

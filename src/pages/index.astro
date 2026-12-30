@@ -2,20 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Empty from '../components/Empty.astro';
 import Plate from '../components/Plate.astro';
-import { fill, ui } from '../i18n';
-import { SITE } from '../site';
+import ContactLinks from '../components/ContactLinks.astro';
+import { ui } from '../i18n';
 import { href } from '../lib/href';
 const parts = [
   { path: '/blog/', motif: 'grid', name: ui.menu.blog, text: ui.about.blog },
   { path: '/music/', motif: 'harmonics', name: ui.menu.music, text: ui.about.music },
   { path: '/library/', motif: 'spines', name: ui.menu.library, text: ui.about.library },
 ] as const;
-const links = Object.entries(SITE.links).filter(([, u]) => u);
+const intro = ui.about.intro.map((p) =>
+  p.replace(/\[(.+?)\]\((.+?)\)/g, (_, words, to) => `<a href="${to.startsWith('#') ? to : href(to)}">${words}</a>`));
 ---
 <Base>
   <section class="hero">
-    <h1>{SITE.description}</h1>
-    <p>{fill(ui.about.intro, { name: SITE.name })}</p>
+    <h1>{ui.about.title}</h1>
+    {intro.map((p) => <p set:html={p} />)}
   </section>
   <section class="plates" aria-label={ui.about.partsLabel}>
     {parts.map((p) => (
@@ -30,9 +31,7 @@ const links = Object.entries(SITE.links).filter(([, u]) => u);
     {Object.entries(ui.about.sections).map(([id, name]) => (
       <section class="section" id={id}>
         <h2>{name}</h2>
-        {id === 'contact' && links.length > 0
-          ? <p class="meta">{links.map(([k, u]) => <a href={u} rel="me">{k}</a>)}</p>
-          : <Empty />}
+        {id === 'contact' ? <ContactLinks /> : <Empty />}
       </section>
     ))}
   </div>

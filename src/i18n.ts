@@ -6,7 +6,7 @@ export const LOCALE = 'en' as Lang;
 export interface Topic { name: string; subtopics: Record<string, string> }
 
 const en = {
-  description: 'Notes on minds, machines, music and literature.',
+  description: 'This is my personal website where I write about AI, math and science, the subjects that captivate me and keep me motivated.',
   // The four menu items. Rename "Blog" here and it changes everywhere.
   menuLabel: 'Main menu',
   menu: { about: 'About', blog: 'Blog', music: 'Music', library: 'Library' },
@@ -24,7 +24,12 @@ const en = {
   all: 'All',
 
   about: {
-    intro: 'I’m {name}, an AI student at the University of Engineering and Technology, Vietnam National University, Hanoi.',
+    title: 'Welcome to Brian’s world',
+    // One item per paragraph. Links are written [words](address).
+    intro: [
+      'Hello, my friend. My name is Quang Minh, but you can call me Brian. I am a third-year student majoring in Artificial Intelligence at the University of Engineering and Technology, Vietnam National University, Hanoi.',
+      'This is my personal website where I write about AI, math and science, the subjects that captivate me and keep me motivated. Do visit my [music](/music/) and [library](/library/) sections too, and see if we share anything in common. If we do, feel free to [reach out](#contact). I would love to talk about it.',
+    ],
     partsLabel: 'Parts of this site',
     blog: 'My posts on Math, AI & ML and Science.',
     music: 'Concerts I have attended, and my posts about music.',
@@ -90,7 +95,7 @@ const en = {
 };
 
 const vi: typeof en = {
-  description: 'Ghi chép về tâm trí, máy\u00a0học, âm nhạc và văn chương.',
+  description: en.description, // Brian's own words, not translated yet
   menuLabel: 'Menu chính',
   menu: { about: 'Giới thiệu', blog: 'Blog', music: 'Âm nhạc', library: 'Thư viện' },
 
@@ -107,7 +112,8 @@ const vi: typeof en = {
   all: 'Tất cả',
 
   about: {
-    intro: 'Tôi là {name}, sinh viên ngành AI tại Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.',
+    title: en.about.title, // Brian's own words, not translated yet
+    intro: en.about.intro,
     partsLabel: 'Các phần của trang',
     blog: 'Các bài viết về Toán, AI & ML và Khoa học.',
     music: 'Những buổi hòa nhạc tôi đã dự và các bài viết về âm nhạc.',
