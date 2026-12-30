@@ -1,0 +1,82 @@
+---
+// Zeph, drawn from the waist up in two poses: waiting, and presenting a book. library.css fades between them.
+const poses = ['waiting', 'presenting'] as const;
+---
+<svg class="figure" viewBox="0 0 340 300" aria-hidden="true">
+  <circle class="lamp" cx="172" cy="150" r="148" />
+  {poses.map((pose) => {
+    const presenting = pose === 'presenting';
+    return (
+      <g class={`pose ${pose}`}>
+        {/* Robe */}
+        <path fill="var(--robe)" d="M52 300C52 244 72 206 126 188L218 188C272 206 292 244 292 300Z" />
+        <path fill="var(--robe-dark)" d="M218 188C272 206 292 244 292 300L248 300C250 256 240 214 218 188Z" />
+        {/* Neck, waistcoat, shirt, neckcloth */}
+        <path fill="var(--skin-dark)" d="M150 150h44v44h-44z" />
+        <path fill="var(--tweed)" d="M136 190L172 220L208 190L222 300L122 300Z" />
+        <path fill="var(--tweed-dark)" d="M172 220L208 190L222 300L172 300Z" />
+        <path fill="var(--linen)" d="M144 176L172 200L200 176L208 192L172 228L136 192Z" />
+        <path fill="var(--silk)" d="M146 184C160 194 184 194 198 184L200 198C184 208 160 208 144 198Z" />
+        <path fill="var(--silk)" d="M164 200L180 200L188 232L172 240L156 232Z" />
+        <path fill="var(--silk-dark)" d="M172 202L180 200L188 232L172 240Z" />
+        <circle cx="172" cy="202" r="4.5" fill="var(--brass)" />
+        {[254, 276].map((y) => <circle cx="172" cy={y} r="3.4" fill="var(--brass)" />)}
+        {/* Shawl collar */}
+        <path fill="var(--collar)" d="M136 184C112 210 110 256 126 300L98 300C86 254 90 208 122 187Z" />
+        <path fill="var(--collar)" d="M208 184C232 210 234 256 218 300L246 300C258 254 254 208 222 187Z" />
+
+        <g transform={presenting ? 'rotate(-5 172 170)' : undefined}>
+          {/* Ears, hair at the sides, bald crown */}
+          <ellipse cx="124" cy="104" rx="9" ry="14" fill="var(--skin-dark)" />
+          <ellipse cx="220" cy="104" rx="9" ry="14" fill="var(--skin-dark)" />
+          <path fill="var(--hair-dark)" d="M134 62C116 56 104 70 108 84C98 90 102 108 114 110C120 104 126 98 130 96ZM210 62C228 56 240 70 236 84C246 90 242 108 230 110C224 104 218 98 214 96Z" />
+          <path fill="var(--skin)" d="M128 98C124 50 146 28 172 28C198 28 220 50 216 98C216 136 200 164 172 164C144 164 128 136 128 98Z" />
+          <path fill="var(--skin-dark)" opacity=".45" d="M172 28C198 28 220 50 216 98C216 136 200 164 172 164C196 140 206 112 204 84C203 58 192 38 172 28Z" />
+          <path fill="var(--hair)" d="M132 64C118 60 110 72 114 84C106 92 110 104 120 106L129 112C127 94 127 78 132 64ZM212 64C226 60 234 72 230 84C238 92 234 104 224 106L215 112C217 94 217 78 212 64Z" />
+          {/* Beard, cheeks, mouth, moustache, nose */}
+          <path fill="var(--hair)" d="M127 102C122 146 142 182 172 184C202 182 222 146 217 102C214 122 204 130 194 130C186 124 158 124 150 130C140 130 130 122 127 102Z" />
+          <path fill="var(--hair-dark)" d="M217 102C222 146 202 182 172 184C194 170 206 146 208 122C213 116 216 110 217 102Z" />
+          <circle cx="144" cy="116" r="8" fill="var(--cheek)" opacity=".55" /><circle cx="200" cy="116" r="8" fill="var(--cheek)" opacity=".55" />
+          <path fill="var(--mouth)" d={presenting ? 'M157 139Q172 162 187 139Q172 144 157 139Z' : 'M156 140Q172 156 188 140Q172 146 156 140Z'} />
+          <path fill="var(--hair)" stroke="var(--hair-dark)" stroke-width="1" d="M172 126C160 119 143 122 131 134C146 142 163 141 172 134C181 141 198 142 213 134C201 122 184 119 172 126Z" />
+          <path fill="var(--nose)" d="M168 88C167 100 160 110 161 117C164 126 180 126 183 117C184 110 177 100 176 88Z" />
+          {/* Eyes: they turn to the shelves when he presents */}
+          <g fill="var(--eye)" transform={presenting ? 'translate(-3 0)' : undefined}>
+            <ellipse cx="152" cy="98" rx="3.4" ry="4.2" /><ellipse cx="192" cy="98" rx="3.4" ry="4.2" />
+          </g>
+          <path fill="none" stroke="var(--skin-line)" stroke-width="1.6" stroke-linecap="round" d="M143 96Q152 88 161 96M183 96Q192 88 201 96M146 107Q152 110 158 107M186 107Q192 110 198 107M156 50Q172 45 188 50M152 60Q172 55 192 60" />
+          <path fill="var(--hair)" transform={presenting ? 'translate(0 -5)' : undefined} d="M136 88C138 75 154 72 164 80C166 84 163 87 159 86C151 83 143 84 136 88ZM208 88C206 75 190 72 180 80C178 84 181 87 185 86C193 83 201 84 208 88Z" />
+          {/* Spectacles */}
+          <g fill="none" stroke="var(--brass)" stroke-width="2.2">
+            <rect x="139" y="91" width="26" height="19" rx="8" /><rect x="179" y="91" width="26" height="19" rx="8" />
+            <path d="M165 98Q172 93 179 98M139 97L126 94M205 97L218 94" />
+          </g>
+        </g>
+
+        {presenting ? (
+          <g>
+            {/* One hand opens towards the shelves, the other holds an open book */}
+            <path fill="none" stroke="var(--robe-light)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" d="M106 222L78 266L48 226" />
+            <path fill="none" stroke="var(--linen)" stroke-width="32" d="M46 224L39 212" />
+            <path fill="var(--skin)" d="M50 200C54 210 44 222 32 218C22 214 20 204 14 196C8 190 2 186 4 181C7 177 14 182 20 186C14 178 6 170 10 166C14 163 21 172 27 179C24 170 19 160 24 158C29 157 32 168 35 177C35 170 34 162 39 162C44 163 44 174 45 184C48 180 52 176 55 179C58 184 50 192 50 200Z" />
+            <path fill="var(--book)" d="M142 268L190 276L238 262L238 300L142 300Z" />
+            <path fill="var(--linen)" d="M146 258C160 252 180 256 190 268C200 254 220 248 234 252L234 300L146 300Z" />
+            <path fill="var(--linen-dark)" d="M190 268C200 254 220 248 234 252L234 300L190 300Z" />
+            <path fill="none" stroke="var(--robe-light)" stroke-width="44" stroke-linecap="round" d="M246 226C260 246 264 270 262 296" />
+            <path fill="var(--skin)" d="M248 270C238 264 226 268 222 274C219 279 224 282 230 280C222 284 222 290 228 291C224 296 228 300 234 300L250 300Z" />
+          </g>
+        ) : (
+          <g>
+            {/* Both hands rest on a closed book */}
+            <path fill="var(--robe-light)" d="M104 199C74 212 58 246 56 300L118 300L118 258C108 260 102 254 102 242C102 226 108 212 104 199ZM240 199C270 212 286 246 288 300L226 300L226 258C236 260 242 254 242 242C242 226 236 212 240 199Z" />
+            <path fill="var(--book)" d="M112 278h120v22H112z" /><path fill="var(--brass)" d="M112 284h120v2.5H112z" />
+            <path fill="var(--linen)" d="M116 262l14 2v30l-14 2zM228 262l-14 2v30l14 2z" />
+            <path fill="var(--skin)" d="M128 266C140 260 158 262 172 270C182 276 184 284 176 286C164 290 140 290 128 290Z" />
+            <path fill="var(--skin)" d="M216 264C204 256 184 258 170 266C160 272 158 281 166 284C180 288 204 289 216 288Z" />
+            <path fill="none" stroke="var(--skin-line)" stroke-width="1.6" stroke-linecap="round" d="M168 272C176 268 184 268 192 269M165 278C174 274 184 274 192 275M170 284C178 280 186 280 193 281" />
+          </g>
+        )}
+      </g>
+    );
+  })}
+</svg>

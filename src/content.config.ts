@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { ui } from './i18n';
 
 // Files starting with _ are ignored.
 const md = (base: string) => glob({ pattern: '**/[^_]*.md', base: `./src/content/${base}` });
@@ -68,4 +69,22 @@ const concerts = defineCollection({
 });
 /** Text about an orchestra. The file name is the concert group. */
 const orchestras = defineCollection({ loader: md('music/orchestras'), schema: z.strictObject({ name: z.string() }) });
-export const collections = { blog, musicPosts, concerts, orchestras };
+/** Library: one file per book. `order` is its place in Brian's own list, `tags` uses the keys in i18n.ts. */
+const books = defineCollection({
+  loader: md('library/books'),
+  schema: ({ image }) => z.strictObject({
+    title: z.string(),
+    author: z.string(),
+    order: z.number(),
+    year: z.number(),
+    languages: z.array(z.string()).min(1),
+    shelf: z.enum(['heavy', 'stars']).optional(),
+    tags: z.array(z.enum(Object.keys(ui.library.tags) as [string, ...string[]])).min(1),
+    cover: image(),
+    spine: z.string().regex(/^#[0-9a-f]{6}$/),
+    summary: z.string(),
+    source: z.url().optional(), // the Goodreads page the summary comes from
+    thoughts: z.string().optional(),
+  }),
+});
+export const collections = { blog, musicPosts, concerts, orchestras, books };

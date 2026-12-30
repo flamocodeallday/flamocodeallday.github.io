@@ -9,7 +9,7 @@ import Mark from '../components/Mark.astro';
 import { MENU, SITE } from '../site';
 import { LOCALE, ui } from '../i18n';
 import { href } from '../lib/href';
-interface Props { title?: string; description?: string; topic?: string; lang?: string; type?: string; part?: 'music' }
+interface Props { title?: string; description?: string; topic?: string; lang?: string; type?: string; part?: 'music' | 'library' }
 const { title, description = SITE.description, topic, lang = LOCALE, type = 'website', part } = Astro.props;
 const full = title ? `${title} · ${SITE.name}` : SITE.name;
 const here = Astro.url.pathname;

@@ -31,6 +31,10 @@ Drafts stay off the site, but in a public repo anyone can read the `.md` files.
 Put the source file and poster in `../music`, then run `npm run import-music`. It overwrites the concert files it made before.
 From SSO files it copies only the title, date, venue, orchestra, conductor, soloists and programme. The list is at the top of `scripts/import-music.mjs`.
 
+## Add a book
+Add it to `../literature/literature.md` with its cover beside it, then in `scripts/import-library.mjs` say whether its summary is shown whole or in part, and run `npm run import-library`.
+It overwrites the book files it made before, and copies Zeph's lines from `../docs/zeph-lines.md`. Change both there, not here.
+
 ## Where to change things
 | To change | Edit |
 |---|---|
@@ -39,6 +43,8 @@ From SSO files it copies only the title, date, venue, orchestra, conductor, solo
 | Colours of drawings and topics | `src/styles/colours.css` |
 | Overall look | `src/styles/global.css` |
 | Look of Music | `src/styles/music.css` |
+| Look of the Library | `src/styles/library.css` |
+| Zeph's drawing | `src/components/Zeph.astro` |
 | Drawings | `src/lib/motifs.ts` |
 | The logo in the footer | `src/logo.svg` |
 | The browser tab icon | `public/favicon.svg` |
