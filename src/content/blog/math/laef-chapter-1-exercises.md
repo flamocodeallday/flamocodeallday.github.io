@@ -59,3 +59,7 @@ Is that right? It seems to me that this part works a lot with mathematics and wi
 ## Exercise 20: Diagonal matrices
 
 I was able to do Exercise 20 and work through the transformations. As for the advantages it offers for computation, I think the strength of a diagonal matrix is that it is very easy to calculate with: you only need to multiply the diagonal entries.
+
+## Corrections (31 Dec 2026)
+
+In Exercise 12, a rotation has condition number 1 in the 2-norm. With the row-sum norm from Exercise 11, it is $(|\cos\theta| + |\sin\theta|)^2$, which can be larger than 1.

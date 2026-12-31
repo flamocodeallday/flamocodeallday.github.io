@@ -32,3 +32,7 @@ The idea of a quotient leads to the coimage and the cokernel, which are quotient
 We come to understand the purpose and the meaning of the spaces $\ker T$, $\text{im } T$, $\text{coim } T$ and $\text{coker } T$ of a linear map $T$.
 
 This theory is also connected directly to matrices. That leads into the next part, on bases and coordinates, where we start using matrices and numbers to represent spaces.
+
+## Corrections (31 Dec 2026)
+
+The image is one particular subspace of $W$: the set of all $T(v)$. The coimage and cokernel are quotients by the kernel and the image: $\text{coim } T = V / \ker T$ and $\text{coker } T = W / \text{im } T$.

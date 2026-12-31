@@ -27,3 +27,7 @@ Linear independence describes a set of vectors in which no vector can be represe
 ## Dimension
 
 The next part introduces dimension: the minimum number of vectors needed to span that vector space. The book comes back to this in more detail in later parts.
+
+## Corrections (31 Dec 2026)
+
+For $V$ to be the direct sum of $U$ and $W$, a zero intersection is not enough. Their sum must also be all of $V$: $U \cap W = \{0\}$ and $U + W = V$.

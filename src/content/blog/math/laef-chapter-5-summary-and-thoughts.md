@@ -55,3 +55,7 @@ I don't have much intuition for section 5.5 yet, or much experience and knowledg
 The next part connects to real applications, and what impressed me most was text embeddings and semantic search. I have studied this too, and I find it magical in NLP.
 
 Once we can turn everything into vectors, the dot product becomes a wonderful tool for finding things similar to what we want, for retrieving knowledge, and for understanding the relationships and the geometric structure between those vectors of knowledge.
+
+## Corrections (31 Dec 2026)
+
+A vector is a combination of the vectors in one orthonormal basis, not of many bases. Each weight is its inner product with that basis vector.

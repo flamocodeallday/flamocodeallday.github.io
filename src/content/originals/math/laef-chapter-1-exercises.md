@@ -26,3 +26,7 @@ Tức là cốt lõi của việc ổn định số trị và cái field này c�
 ### Về Ma Trận Đường Chéo (Bài 20)
 
 Câu 20 tôi làm được và biến đổi được, phần advantages nó offer cho tính toán tôi nghĩ là ưu điểm của ma trận đường chéo là nó tính rất dễ, chỉ cần nhân các phần tử đường chéo vào.
+
+## Đính chính (31/12/2026)
+
+Ở Bài 12, phép xoay có số điều kiện bằng 1 theo chuẩn 2. Với chuẩn tổng theo hàng ở Bài 11, số điều kiện là $(|\cos\theta| + |\sin\theta|)^2$, có thể lớn hơn 1.

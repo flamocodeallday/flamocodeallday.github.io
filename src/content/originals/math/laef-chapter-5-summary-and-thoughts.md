@@ -18,3 +18,7 @@ Tiếp theo sang phần adjoints và transpose phần này tôi chưa internaliz
 Sang phần 5.5, phần này tôi chưa có nhiều trực giác và liên hệ trải nghiệm kiến thức nhưng tôi hiểu nó là một phép mà bảo toàn inner product giữa các vector trong không gian cũ mà sang không gian mới chúng vẫn giữ nguyên, có thể hiểu là bảo toàn cấu trúc hình học, không gian không bị biến dạng hay gì.  
 5.6 khá hay, phần này nói về việc phân ra một ma trận ra thành ma trận orthogonal và upper triangular, khi phân ra 2 ma trận này ta break down được phép biến đổi thành small different transformation to understand deeper structure changed, how bases change, they got scaled by how much,... etc.  
 Phần tiếp theo liên hệ thực tế tôi cũng ấn tượng nhất phần text embeddings và semantic search, phần này tôi cũng học và thấy nó kì diệu trong NLP và tức là việc khi ta chuyển được mọi thứ về vector thì ta có thể sử dụng tích vô hướng là một công cụ tuyệt vời phục vụ cho việc tìm kiếm những thứ tương tự như thứ ta mong muốn, truy xuất ra những tri thức và hiểu quan hệ, cấu trúc hình học giữa những vector tri thức đó với nhau.
+
+## Đính chính (31/12/2026)
+
+Một vector là tổ hợp của các vector trong một cơ sở trực chuẩn, không phải của nhiều cơ sở. Mỗi trọng số là tích trong của nó với vector cơ sở đó.
