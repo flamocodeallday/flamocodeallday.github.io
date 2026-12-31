@@ -6,6 +6,7 @@ import { href } from './href';
 import { postMotif, type MotifId } from './motifs';
 
 export type BlogPost = CollectionEntry<'blog'>;
+export type Original = CollectionEntry<'originals'>;
 export type MusicPost = CollectionEntry<'musicPosts'>;
 export type Concert = CollectionEntry<'concerts'>;
 
@@ -34,7 +35,9 @@ export async function getBlog(topic?: string) {
     for (const s of p.data.subtopics)
       if (!t.subtopics.some((x) => x.id === s)) throw new Error(`Post "${p.id}": "${s}" is not a subtopic of ${t.name}. Use: ${t.subtopics.map((x) => x.id).join(', ')}`);
   }
-  return all.filter((p) => !topic || topicId(p) === topic).sort(newest);
+  // Same day: the later part of a series counts as newer.
+  return all.filter((p) => !topic || topicId(p) === topic)
+    .sort((a, b) => newest(a, b) || (b.data.series?.part ?? 0) - (a.data.series?.part ?? 0));
 }
 export const getMusicPosts = async () => (await getCollection('musicPosts', visible)).sort(newest);
 export const getConcerts = async () => (await getCollection('concerts', visible)).sort(newest);

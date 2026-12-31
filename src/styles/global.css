@@ -71,10 +71,10 @@ header.site nav a[aria-current] { color: var(--ink); border-color: var(--accent)
 .topic-head p { font-size: 1.15rem; color: var(--soft); margin-top: 0.7rem; }
 
 .empty { color: var(--soft); padding: 1.1rem 0; border-top: 1px solid var(--line); }
-.filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-.filter button { font: inherit; font-size: 0.95rem; color: var(--ink); background: none; border: 1px solid var(--line); min-height: 2.75rem; padding: 0.4rem 1rem; cursor: pointer; }
-.filter button:hover { border-color: var(--ink); }
-.filter button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.filter, .versions [role='group'] { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+:is(.filter, .versions) button { font: inherit; font-size: 0.95rem; color: var(--ink); background: none; border: 1px solid var(--line); min-height: 2.75rem; padding: 0.4rem 1rem; cursor: pointer; }
+:is(.filter, .versions) button:hover { border-color: var(--ink); }
+:is(.filter, .versions) button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 /* Blog: topics beside the list */
 .blog { display: grid; grid-template-columns: 13rem minmax(0, var(--measure)); gap: 0 clamp(2rem, 6vw, 5rem); max-width: 68rem; margin-inline: auto; padding-inline: var(--pad); }
@@ -138,6 +138,18 @@ header.site nav a[aria-current] { color: var(--ink); border-color: var(--accent)
 .more li { border-bottom: 1px solid var(--line); }
 .more li a { display: block; padding: 0.9rem 0; font: 500 1.15rem/1.35 var(--display); text-decoration: none; }
 .more li a:hover { text-decoration: underline; }
+
+/* A translated post: a note and two language buttons under the title */
+.versions { margin-top: 1.4rem; }
+.versions p { font-size: 0.95rem; color: var(--soft); }
+.versions [role='group'] { margin: 0.8rem 0 0; }
+
+/* Previous and next post of a series */
+.series { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; max-width: calc(var(--measure) + 2 * var(--pad)); margin: 3rem auto 0; padding-inline: var(--pad); }
+.series a { padding-top: 0.9rem; border-top: 1px solid var(--line); font: 500 1.15rem/1.35 var(--display); text-decoration: none; }
+.series a[rel='next'] { grid-column: 2; text-align: right; }
+.series a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.series small { display: block; font: 400 0.9rem/1.5 var(--sans); color: var(--soft); }
 
 .mark { flex: none; color: var(--ink); }
 .mark svg { height: 30px; width: auto; }

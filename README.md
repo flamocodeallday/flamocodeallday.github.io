@@ -25,6 +25,9 @@ Write in the new `.md` file, set `draft: false`, then run `git add . && git comm
 A blog post's folder is its topic. Add more subtopics in its `subtopics` line. The cover is drawn from the file name.
 For maths, code, tables and footnotes, see `src/content/blog/ai-ml/formatting-guide.md`.
 
+To link the posts of a series, give each one `series: { name: laef, part: 1 }`.
+To show a Vietnamese original beside its translation, put it at the same path under `src/content/originals/`, starting with `lang: vi`. The post then gets a note and two language buttons.
+
 Drafts stay off the site, but in a public repo anyone can read the `.md` files.
 
 ## Add a concert

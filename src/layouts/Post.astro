@@ -1,17 +1,20 @@
 ---
 // A post page, shared by Blog and Music. The slot "after" holds related posts.
+// With an `original`, the page holds both the translation and the original text, and two buttons choose between them.
 import 'katex/dist/katex.min.css';
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from './Base.astro';
 import Plate from '../components/Plate.astro';
-import { LOCALE, fill, fmtDate, ui } from '../i18n';
-import type { BlogPost, Entry, MusicPost } from '../lib/entries';
-interface Props { post: BlogPost | MusicPost; entry: Entry; up: string; topic?: string; part?: 'music' }
-const { post, entry: e, up, topic, part } = Astro.props;
-const { Content, headings } = await render(post);
+import { LOCALE, VERSIONS, fill, fmtDate, ui } from '../i18n';
+import type { BlogPost, Entry, MusicPost, Original } from '../lib/entries';
+interface Props { post: BlogPost | MusicPost; entry: Entry; up: string; topic?: string; part?: 'music'; original?: Original }
+const { post, entry: e, up, topic, part, original } = Astro.props;
 const { updated, lang, description } = post.data;
-const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
+const versions = await Promise.all([post, ...(original ? [original] : [])].map(async (x) => {
+  const { Content, headings } = await render(x);
+  return { lang: x.data.lang, Content, toc: headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label') };
+}));
 ---
 <Base title={e.title} {description} {lang} {topic} {part} type="article">
   <article>
@@ -25,18 +28,52 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label')
         <span>{fill(ui.readTime, { n: e.mins! })}</span>
         {updated && <span>{fill(ui.updated, { date: fmtDate(updated) })}</span>}
       </p>
+      {original && (
+        <div class="versions" lang={LOCALE}>
+          <p>{ui.blog.translated}</p>
+          <div role="group" aria-label={ui.blog.versionLabel}>
+            {VERSIONS.map((v) => <button type="button" lang={v.lang} data-show={v.lang} aria-pressed={String(v.lang === lang)}>{v.name}</button>)}
+          </div>
+        </div>
+      )}
     </header>
     {e.image
       ? <Image src={e.image} alt="" widths={[480, 960, 1400]} sizes="(max-width: 66rem) 100vw, 62rem" class="cover" loading="eager" fetchpriority="high" />
       : <Plate motif={e.motif} seed={e.seed} w={1200} h={480} class="cover" />}
     <div class="body">
-      {toc.length > 2 && (
-        <nav class="toc" aria-label={ui.contents} lang={LOCALE}>
-          <ol lang={lang}>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
-        </nav>
-      )}
-      <div class="prose"><Content /></div>
+      {versions.map(({ lang: l, Content, toc }, i) => (
+        <div data-version={l} lang={l} hidden={i > 0}>
+          {toc.length > 2 && (
+            <nav class="toc" aria-label={ui.contents} lang={LOCALE}>
+              <ol lang={l}>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          <div class="prose"><Content /></div>
+        </div>
+      ))}
     </div>
   </article>
   <slot name="after" />
 </Base>
+{original && <noscript><style is:inline>.versions [role='group'] { display: none; } [data-version][hidden] { display: block !important; }</style></noscript>}
+<script>
+  // The choice is kept in the address, so a link can open the original: ?lang=vi
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-show]')];
+  if (buttons.length) {
+    const texts = [...document.querySelectorAll<HTMLElement>('[data-version]')];
+    const show = (lang: string) => {
+      for (const t of texts) t.hidden = t.dataset.version !== lang;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.show === lang));
+    };
+    const first = texts[0].dataset.version!;
+    for (const b of buttons) b.addEventListener('click', () => {
+      const lang = b.dataset.show!, url = new URL(location.href);
+      url.hash = '';
+      lang === first ? url.searchParams.delete('lang') : url.searchParams.set('lang', lang);
+      history.replaceState(history.state, '', url);
+      show(lang);
+    });
+    const asked = new URL(location.href).searchParams.get('lang');
+    if (texts.some((t) => t.dataset.version === asked)) show(asked!);
+  }
+</script>

@@ -42,6 +42,11 @@ const en = {
     topicsLabel: 'Topics',
     subtopicsLabel: 'Subtopics',
     moreIn: 'More on this topic',
+    seriesLabel: 'Posts in this series',
+    previous: 'Previous',
+    next: 'Next',
+    translated: 'Originally written in Vietnamese. Translated into English and rearranged by Claude.',
+    versionLabel: 'Language of this post',
   },
   // Blog topics and subtopics, in the order shown. The key is the address and the folder name.
   // A new topic also needs a drawing in lib/motifs.ts and an accent colour in styles/colours.css.
@@ -126,6 +131,11 @@ const vi: typeof en = {
     topicsLabel: 'Chủ đề',
     subtopicsLabel: 'Chủ đề con',
     moreIn: 'Cùng chủ đề',
+    seriesLabel: 'Các bài trong loạt này',
+    previous: 'Bài trước',
+    next: 'Bài sau',
+    translated: 'Bài gốc viết bằng tiếng Việt. Claude dịch sang tiếng Anh và sắp xếp lại.',
+    versionLabel: 'Ngôn ngữ của bài viết',
   },
   topics: {
     math: { name: 'Toán', subtopics: { 'linear-algebra': 'Đại số tuyến tính', probability: 'Xác suất' } },
@@ -175,6 +185,12 @@ const vi: typeof en = {
     credit: 'Tóm tắt dựa trên Goodreads',
   },
 };
+
+/** The two versions of a translated post. Each name is written in its own language. */
+export const VERSIONS: { lang: Lang; name: string }[] = [
+  { lang: 'en', name: 'English' },
+  { lang: 'vi', name: 'Tiếng Việt (original)' },
+];
 
 export const ui = { en, vi }[LOCALE];
 /** fill('{n} min read', { n: 4 }) → '4 min read' */

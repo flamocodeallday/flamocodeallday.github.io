@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Post from '../../../layouts/Post.astro';
 import { LOCALE, ui } from '../../../i18n';
 import { blogEntry, getBlog, topicId } from '../../../lib/entries';
@@ -7,9 +8,20 @@ export const getStaticPaths = async () =>
   (await getBlog()).map((p) => ({ params: { topic: topicId(p), post: p.id.split('/').slice(1).join('/') }, props: { p } }));
 const { p } = Astro.props;
 const topic = topicId(p);
-const more = (await getBlog(topic)).filter((x) => x.id !== p.id).slice(0, 3).map(blogEntry);
+const posts = await getBlog(topic);
+const { series } = p.data;
+const part = (step: number) => series && posts.find((x) => x.data.series?.name === series.name && x.data.series.part === series.part + step);
+const [previous, next] = [part(-1), part(1)];
+const more = series ? [] : posts.filter((x) => x.id !== p.id).slice(0, 3).map(blogEntry);
+const original = (await getCollection('originals')).find((x) => x.id === p.id);
 ---
-<Post post={p} entry={blogEntry(p)} up={href(`/blog/${topic}/`)} {topic}>
+<Post post={p} entry={blogEntry(p)} up={href(`/blog/${topic}/`)} {topic} {original}>
+  {(previous || next) && (
+    <nav class="series" aria-label={ui.blog.seriesLabel} lang={LOCALE} slot="after">
+      {previous && <a rel="prev" href={href(`/blog/${previous.id}/`)}><small>{ui.blog.previous}</small><span lang={previous.data.lang}>{previous.data.title}</span></a>}
+      {next && <a rel="next" href={href(`/blog/${next.id}/`)}><small>{ui.blog.next}</small><span lang={next.data.lang}>{next.data.title}</span></a>}
+    </nav>
+  )}
   {more.length > 0 && (
     <aside class="more" lang={LOCALE} slot="after">
       <h2 class="label">{ui.blog.moreIn}</h2>

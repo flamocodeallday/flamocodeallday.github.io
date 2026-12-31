@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import keepPunctuation from './src/lib/keep-punctuation.mjs';
 
 // When GitHub Actions builds the site, its address is worked out from the repo name.
 // Custom domain: set CUSTOM_DOMAIN = 'https://example.com' and add a public/CNAME file.
@@ -20,7 +21,7 @@ export default defineConfig({
   devToolbar: { enabled: false }, // it covers the footer
   integrations: [sitemap()],
   markdown: {
-    processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }),
+    processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex, keepPunctuation] }),
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
   },
 });

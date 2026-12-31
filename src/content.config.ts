@@ -17,8 +17,15 @@ const post = {
 /** Blog: the folder is the topic, `subtopics` uses the keys in i18n.ts. */
 const blog = defineCollection({
   loader: md('blog'),
-  schema: z.strictObject({ ...post, subtopics: z.array(z.string()).min(1) }),
+  schema: z.strictObject({
+    ...post,
+    subtopics: z.array(z.string()).min(1),
+    // Posts with the same series name link to the part before and after them.
+    series: z.strictObject({ name: z.string(), part: z.number() }).optional(),
+  }),
 });
+/** The original text of a translated blog post, at the same path as the post. The post then offers both versions. */
+const originals = defineCollection({ loader: md('originals'), schema: z.strictObject({ lang: z.literal('vi') }) });
 const musicPosts = defineCollection({
   loader: md('music/posts'),
   schema: ({ image }) => z.strictObject({ ...post, cover: image().optional() }),
@@ -86,4 +93,4 @@ const books = defineCollection({
     thoughts: z.string().optional(),
   }),
 });
-export const collections = { blog, musicPosts, concerts, orchestras, books };
+export const collections = { blog, originals, musicPosts, concerts, orchestras, books };
